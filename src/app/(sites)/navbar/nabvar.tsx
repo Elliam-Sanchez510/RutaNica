@@ -16,7 +16,8 @@ import {
   Settings,
   BookIcon,
   ChevronDown,
-  Bell
+  Bell,
+  LayoutDashboard
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -157,6 +158,15 @@ export function Navbar() {
                     </div>
                     
                     <DropdownMenuItem asChild className="rounded-lg focus:bg-blue-50 focus:text-blue-600 cursor-pointer py-2.5">
+                      <Link href="/dashboard" className="flex w-full items-center gap-3 font-medium">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100/50">
+                          <LayoutDashboard className="h-4 w-4 text-indigo-600" />
+                        </div>
+                        Panel de Socio
+                      </Link>
+                    </DropdownMenuItem>
+                    
+                    <DropdownMenuItem asChild className="rounded-lg focus:bg-blue-50 focus:text-blue-600 cursor-pointer py-2.5">
                       <Link href="/perfil" className="flex w-full items-center gap-3 font-medium">
                         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100/50">
                           <UserCircle className="h-4 w-4 text-blue-600" />
@@ -164,7 +174,6 @@ export function Navbar() {
                         Mi Perfil
                       </Link>
                     </DropdownMenuItem>
-                    
                     <DropdownMenuItem asChild className="rounded-lg focus:bg-blue-50 focus:text-blue-600 cursor-pointer py-2.5">
                       <Link href="/reservations" className="flex w-full items-center gap-3 font-medium">
                         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100/50">
@@ -255,6 +264,13 @@ export function Navbar() {
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <UserCircle className="h-5 w-5 text-blue-600" /> Mi Perfil
+                </Link>
+                <Link
+                  href="/dashboard"
+                  className="flex items-center gap-3 rounded-xl px-4 py-3 text-base font-semibold text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-all"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <LayoutDashboard className="h-5 w-5 text-indigo-600" /> Panel de Socio
                 </Link>
                 <button
                   onClick={() => {

@@ -1,0 +1,145 @@
+"use server";
+
+import prisma from "@/lib/db";
+import { getUserSession } from "@/lib/session";
+import { revalidatePath } from "next/cache";
+
+/**
+ * Obtiene estadísticas rápidas para el dashboard del socio
+ */
+export async function getPartnerStats() {
+    const user = await getUserSession();
+    if (!user) throw new Error("No autenticado");
+
+    const [destinationsCount, reservationsCount] = await Promise.all([
+        prisma.destination.count({ where: { ownerId: user.id } }),
+        prisma.reservation.count({ where: { destination: { ownerId: user.id } } })
+    ]);
+
+    const pendingReservations = await prisma.reservation.count({
+        where: { 
+            destination: { ownerId: user.id },
+            status: "Pendiente"
+        }
+    });
+
+    return {
+        destinationsCount,
+        reservationsCount,
+        pendingReservations
+    };
+}
+
+/**
+ * Obtiene los destinos del usuario actual
+ */
+export async function getMyDestinations() {
+    const user = await getUserSession();
+    if (!user) throw new Error("No autenticado");
+
+    return await prisma.destination.findMany({
+        where: { ownerId: user.id },
+        include: { category: true },
+        orderBy: { createdAt: "desc" }
+    });
+}
+
+/**
+ * Obtiene las reservaciones recibidas por el socio
+ */
+export async function getReceivedReservations() {
+    const user = await getUserSession();
+    if (!user) throw new Error("No autenticado");
+
+    return await prisma.reservation.findMany({
+        where: { 
+            destination: { ownerId: user.id } 
+        },
+        include: { 
+            destination: true,
+            user: true
+        },
+        orderBy: { createdAt: "desc" }
+    });
+}
+
+/**
+ * Actualiza el estado de una reservación
+ */
+export async function updateReservationStatus(id: number, status: string) {
+    const user = await getUserSession();
+    if (!user) throw new Error("No autenticado");
+
+    // Verificar que la reservación pertenezca a un destino del usuario
+    const reservation = await prisma.reservation.findFirst({
+        where: { 
+            id,
+            destination: { ownerId: user.id }
+        }
+    });
+
+    if (!reservation) throw new Error("Reservación no encontrada o no autorizada");
+
+    await prisma.reservation.update({
+        where: { id },
+        data: { status }
+    });
+
+    revalidatePath("/dashboard/mis-reservas");
+}
+
+/**
+ * Obtiene todas las categorías disponibles
+ */
+export async function getCategories() {
+    return await prisma.category.findMany({
+        orderBy: { name: "asc" }
+    });
+}
+
+/**
+ * Crea un nuevo destino vinculado al usuario actual
+ */
+export async function createDestination(data: {
+    name: string;
+    location: string;
+    description: string;
+    price: string;
+    categoryId: number;
+    image?: string;
+}) {
+    const user = await getUserSession();
+    if (!user) throw new Error("No autenticado");
+
+    const newDestination = await prisma.destination.create({
+        data: {
+            ...data,
+            ownerId: user.id
+        }
+    });
+
+    revalidatePath("/dashboard/mis-destinos");
+    revalidatePath("/dashboard");
+    return newDestination;
+}
+
+/**
+ * Elimina un destino si pertenece al usuario actual
+ */
+export async function deleteDestination(id: number) {
+    const user = await getUserSession();
+    if (!user) throw new Error("No autenticado");
+
+    const destination = await prisma.destination.findFirst({
+        where: { id, ownerId: user.id }
+    });
+
+    if (!destination) throw new Error("Destino no encontrado o no autorizado");
+
+    await prisma.destination.delete({
+        where: { id }
+    });
+
+    revalidatePath("/dashboard/mis-destinos");
+    revalidatePath("/dashboard");
+}

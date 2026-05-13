@@ -1,0 +1,54 @@
+"use client";
+
+import { useState } from "react";
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogDescription, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogTrigger 
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Plus } from "lucide-react";
+import { DestinationForm } from "./DestinationForm";
+import { cn } from "@/lib/utils";
+
+interface Category {
+  id: number;
+  name: string;
+}
+
+export function AddDestinationDialog({ 
+  categories, 
+  buttonText = "Publicar Nuevo",
+  className
+}: { 
+  categories: Category[];
+  buttonText?: string;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button className={cn("bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold shadow-lg shadow-blue-600/20 px-6 h-12", className)}>
+          <Plus className="mr-2 h-5 w-5" /> {buttonText}
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="max-w-2xl rounded-3xl sm:rounded-3xl border-none shadow-2xl">
+        <DialogHeader>
+          <DialogTitle className="text-2xl font-black text-slate-900">Publicar Nuevo Destino</DialogTitle>
+          <DialogDescription className="font-medium text-slate-500">
+            Completa la información para que los turistas puedan descubrir tu negocio.
+          </DialogDescription>
+        </DialogHeader>
+        <DestinationForm 
+          categories={categories} 
+          onSuccess={() => setOpen(false)} 
+        />
+      </DialogContent>
+    </Dialog>
+  );
+}

@@ -6,8 +6,8 @@ export async function getAllReservations() {
     try {
         const reservations = await prisma.reservation.findMany({
             include: {
-                User: true,
-                Destination: true,
+                user: true,
+                destination: true,
             },
             orderBy: {
                 createdAt: "desc",

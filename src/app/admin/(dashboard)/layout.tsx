@@ -11,7 +11,8 @@ import {
   Bell, 
   Globe, 
   ChevronRight,
-  Menu
+  Menu,
+  Tag
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { 
@@ -67,6 +68,7 @@ export default async function AdminLayout({
               <AdminNavLink href="/admin/destinos" icon={<Map className="h-5 w-5" />} label="Destinos" />
               <AdminNavLink href="/admin/reservaciones" icon={<Bell className="h-5 w-5" />} label="Reservaciones" />
               <AdminNavLink href="/admin/usuarios" icon={<Users className="h-5 w-5" />} label="Usuarios" />
+              <AdminNavLink href="/admin/categorias" icon={<Tag className="h-5 w-5" />} label="Categorías" />
             </nav>
           </div>
 

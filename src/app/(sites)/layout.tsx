@@ -13,16 +13,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang='en'>
-     
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased",
-          inter.variable
-        )}
-      >
-        {children}
-      </body>
-    </html>
+    <div className={cn("min-h-screen", inter.variable)}>
+      <Navbar />
+      {children}
+    </div>
   );
 }

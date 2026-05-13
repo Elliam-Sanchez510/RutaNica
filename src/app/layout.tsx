@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   description: "Explora la belleza de Nicaragua",
 };
 
+import { Toaster } from "sonner";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -29,6 +31,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Toaster position="top-center" richColors />
         <main>{children}</main>
         <Footer />
       </body>

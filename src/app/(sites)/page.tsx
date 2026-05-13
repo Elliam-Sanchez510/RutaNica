@@ -1,131 +1,180 @@
+import { getFeaturedDestinations } from "./actions/getFeaturedDestinations";
+import { MapPin, ArrowRight, ImageIcon } from "lucide-react";
 import Link from "next/link";
-import { Navbar } from "./navbar/nabvar";
+import { cn } from "@/lib/utils";
 
-export default function Home() {
+export default async function Home() {
+  const destinations = await getFeaturedDestinations();
+
   return (
     <>
-      <Navbar />
-      <main className='min-h-screen pt-16 bg-background'>
-        {/* Hero Section */}
-        <div className='mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 text-center'>
-          <h1 className='text-balance font-sans text-5xl font-bold  text-blue-900 tracking-tight  sm:text-6xl lg:text-7xl'>
-            Descubre la Belleza de Nicaragua
-          </h1>
-          <p className='mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground'>
-            Explora lugares increíbles, planifica rutas turísticas, encuentra
-            actividades emocionantes y{" "}
-            <span className='font-semibold text-foreground'>
-              vive experiencias inolvidables
-            </span>{" "}
-            en el corazón de Centroamérica.
-          </p>
-          <div className='mt-10 flex items-center justify-center gap-4'>
-            <Link
-              href='/explorar'
-              className='rounded-lg bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700'
-            >
-              Explorar Destinos
-            </Link>
-            <Link
-              href='/promociones'
-              className='rounded-lg border border-border bg-background px-6 py-3 font-medium text-foreground transition-colors hover:bg-accent'
-            >
-              Ver Promociones
-            </Link>
+      <main className='min-h-screen bg-white'>
+        {/* Hero Section - Más Premium */}
+        <div className='relative overflow-hidden bg-white pt-24 pb-32'>
+          <div className='absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 blur-3xl opacity-20'>
+            <div className='aspect-square w-[800px] rounded-full bg-gradient-to-br from-blue-600 to-emerald-500' />
+          </div>
+          
+          <div className='relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center'>
+            <Badge variant="secondary" className="mb-6 bg-blue-50 text-blue-600 border-blue-100 px-4 py-1 rounded-full font-bold uppercase tracking-widest text-[10px]">
+              Explora Nicaragua Tuanis
+            </Badge>
+            <h1 className='text-balance font-black text-6xl text-slate-900 tracking-tighter sm:text-7xl lg:text-8xl'>
+              Descubre la Belleza <br /> 
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-500">
+                de Nicaragua
+              </span>
+            </h1>
+            <p className='mx-auto mt-8 max-w-2xl text-pretty text-xl leading-relaxed text-slate-500 font-medium'>
+              Explora lugares increíbles, planifica rutas turísticas y vive experiencias inolvidables en el corazón de Centroamérica.
+            </p>
+            <div className='mt-12 flex flex-col sm:flex-row items-center justify-center gap-4'>
+              <Link
+                href='/explorar'
+                className='w-full sm:w-auto rounded-2xl bg-slate-900 px-8 py-4 font-bold text-white transition-all hover:bg-slate-800 hover:scale-105 active:scale-95 shadow-xl shadow-slate-900/20'
+              >
+                Explorar Destinos
+              </Link>
+              <Link
+                href='/promociones'
+                className='w-full sm:w-auto rounded-2xl border-2 border-slate-100 bg-white px-8 py-4 font-bold text-slate-900 transition-all hover:bg-slate-50 hover:border-slate-200 active:scale-95'
+              >
+                Ver Promociones
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Destinos Destacados */}
-        <section className='mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8'>
-          <h2 className='text-3xl font-bold text-foreground mb-8 text-center'>
-            Destinos Destacados
-          </h2>
-          <div className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>
-            <div className='overflow-hidden rounded-xl shadow-lg'>
-              <img
-                src='/playas.jpg'
-                alt='Playas de Nicaragua'
-                className='h-64 w-full object-cover transition-transform hover:scale-105'
-              />
-              <div className='p-4'>
-                <h3 className='text-xl font-semibold text-foreground'>
-                  Playas Paradisíacas en un solo lugar
-                </h3>
-                <p className='text-sm text-muted-foreground mt-2'>
-                  Relájate en las playas más hermosas del Pacífico y Caribe de
-                  Nicaragua.
-                </p>
-              </div>
+        {/* Destinos Destacados - Dinámicos */}
+        <section className='mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8'>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <h2 className='text-4xl font-black text-slate-900 tracking-tight'>
+                Destinos Destacados
+              </h2>
+              <p className="text-slate-500 font-medium mt-2">Los lugares más recientes publicados por nuestra comunidad.</p>
             </div>
-            <div className='overflow-hidden rounded-xl shadow-lg'>
-              <img
-                src='https://www.welcometonicaragua.net/wp-content/uploads/2016/10/masaya-nicaragua-tours-volcano.jpg'
-                alt='Aventura en Volcanes de Nicaragua'
-                className='h-64 w-full object-cover transition-transform hover:scale-105'
-              />
-              <div className='p-4'>
-                <h3 className='text-xl font-semibold text-foreground'>
-                  Aventura en Volcanes
-                </h3>
-                <p className='text-sm text-muted-foreground mt-2'>
-                  Camina por senderos volcánicos y disfruta de vistas
-                  impresionantes.
-                </p>
+            <Link href="/explorar" className="flex items-center gap-2 text-blue-600 font-bold hover:gap-3 transition-all group">
+              Ver todos los destinos <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className='grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3'>
+            {destinations.map((dest) => (
+              <Link key={dest.id} href={`/destinos/${dest.id}`} className="group">
+                <div className='overflow-hidden rounded-[2.5rem] bg-white border border-slate-100 shadow-sm transition-all duration-500 hover:shadow-2xl hover:-translate-y-2'>
+                  <div className="relative h-72 w-full overflow-hidden">
+                    {dest.image ? (
+                      <img
+                        src={dest.image}
+                        alt={dest.name}
+                        className='h-full w-full object-cover transition-transform duration-700 group-hover:scale-110'
+                      />
+                    ) : (
+                      <div className="h-full w-full bg-slate-100 flex items-center justify-center text-slate-300">
+                        <ImageIcon className="h-12 w-12" />
+                      </div>
+                    )}
+                    <div className="absolute top-4 left-4">
+                      <Badge className="bg-white/90 backdrop-blur-md text-slate-900 border-none font-bold px-4 py-1.5 rounded-full shadow-sm">
+                        {dest.category.name}
+                      </Badge>
+                    </div>
+                  </div>
+                  <div className='p-8'>
+                    <div className="flex items-center gap-1.5 text-blue-600 mb-3">
+                      <MapPin className="h-4 w-4" />
+                      <span className="text-xs font-black uppercase tracking-widest">{dest.location}</span>
+                    </div>
+                    <h3 className='text-2xl font-black text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1'>
+                      {dest.name}
+                    </h3>
+                    <p className='text-slate-500 mt-3 font-medium line-clamp-2 leading-relaxed'>
+                      {dest.description}
+                    </p>
+                    <div className="mt-6 pt-6 border-t border-slate-50 flex items-center justify-between">
+                      <span className="text-blue-600 font-black text-sm">Explorar</span>
+                      <div className="h-8 w-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                        <ArrowRight className="h-4 w-4" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            ))}
+
+            {destinations.length === 0 && (
+              <div className="col-span-full py-20 text-center bg-slate-50 rounded-[3rem] border-2 border-dashed border-slate-200">
+                <p className="text-slate-400 font-bold italic text-lg">No hay destinos publicados todavía.</p>
+                <p className="text-slate-400 text-sm mt-2">¡Sé el primero en publicar uno!</p>
               </div>
-            </div>
-            <div className='overflow-hidden rounded-xl shadow-lg'>
-              <img
-                src='https://www.mapanicaragua.com/wp-content/uploads/2022/02/Iglesia-Catedral-Inmaculada-Granada-800x533.jpg'
-                alt='Ciudades Coloniales de Nicaragua'
-                className='h-64 w-full object-cover transition-transform hover:scale-105'
-              />
-              <div className='p-4'>
-                <h3 className='text-xl font-semibold text-foreground'>
-                  Ciudades Coloniales
-                </h3>
-                <p className='text-sm text-muted-foreground mt-2'>
-                  Descubre la historia y arquitectura de ciudades llenas de
-                  cultura.
-                </p>
-              </div>
-            </div>
+            )}
           </div>
         </section>
 
         {/* Rutas Recomendadas */}
-        <section className='mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 bg-blue-50'>
-          <h2 className='text-3xl font-bold text-foreground mb-8 text-center'>
-            Rutas Recomendadas
-          </h2>
-          <div className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>
-            <div className='rounded-xl bg-white p-6 shadow hover:shadow-lg transition-shadow'>
-              <h3 className='text-xl font-semibold text-foreground'>
-                Ruta Colonial
-              </h3>
-              <p className='text-muted-foreground mt-2'>
-                Explora las ciudades coloniales más emblemáticas en 3 días.
-              </p>
+        <section className='bg-slate-50 py-32'>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className='text-4xl font-black text-slate-900 tracking-tight'>
+                Rutas Recomendadas
+              </h2>
+              <p className="text-slate-500 font-medium mt-4 max-w-xl mx-auto">Itinerarios diseñados por expertos para que aproveches al máximo tu viaje.</p>
             </div>
-            <div className='rounded-xl bg-white p-6 shadow hover:shadow-lg transition-shadow'>
-              <h3 className='text-xl font-semibold text-foreground'>
-                Ruta de Volcanes
-              </h3>
-              <p className='text-muted-foreground mt-2'>
-                Una aventura llena de volcanes activos y paisajes
-                impresionantes.
-              </p>
-            </div>
-            <div className='rounded-xl bg-white p-6 shadow hover:shadow-lg transition-shadow'>
-              <h3 className='text-xl font-semibold text-foreground'>
-                Ruta de Playas
-              </h3>
-              <p className='text-muted-foreground mt-2'>
-                Relájate y disfruta de las playas más hermosas y tranquilas.
-              </p>
+            
+            <div className='grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3'>
+              <RouteCard 
+                title="Ruta Colonial" 
+                desc="Explora las ciudades coloniales más emblemáticas en 3 días." 
+                icon="🏛️"
+              />
+              <RouteCard 
+                title="Ruta de Volcanes" 
+                desc="Una aventura llena de volcanes activos y paisajes impresionantes." 
+                icon="🌋"
+              />
+              <RouteCard 
+                title="Ruta de Playas" 
+                desc="Relájate y disfruta de las playas más hermosas y tranquilas." 
+                icon="🏖️"
+              />
             </div>
           </div>
         </section>
       </main>
     </>
+  );
+}
+
+function RouteCard({ title, desc, icon }: any) {
+  return (
+    <div className='group rounded-[2.5rem] bg-white p-10 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 border border-slate-100'>
+      <div className="text-4xl mb-6">{icon}</div>
+      <h3 className='text-2xl font-black text-slate-900 group-hover:text-blue-600 transition-colors'>
+        {title}
+      </h3>
+      <p className='text-slate-500 mt-4 font-medium leading-relaxed'>
+        {desc}
+      </p>
+      <Button variant="ghost" className="mt-8 p-0 h-auto font-black text-blue-600 hover:bg-transparent hover:text-blue-700">
+        Ver Itinerario <ArrowRight className="ml-2 h-4 w-4" />
+      </Button>
+    </div>
+  );
+}
+
+function Badge({ children, variant, className }: any) {
+  return (
+    <div className={cn("inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2", className)}>
+      {children}
+    </div>
+  );
+}
+
+function Button({ children, variant, className }: any) {
+  return (
+    <button className={cn("inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50", className)}>
+      {children}
+    </button>
   );
 }
