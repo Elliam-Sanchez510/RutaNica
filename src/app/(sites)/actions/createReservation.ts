@@ -35,7 +35,9 @@ export async function createReservation(data: {
         }
     });
 
+    revalidatePath("/mis-reservas");
     revalidatePath("/dashboard/mis-reservas");
+    revalidatePath("/reservations");
     revalidatePath(`/destinos/${data.destinationId}`);
     
     return reservation;

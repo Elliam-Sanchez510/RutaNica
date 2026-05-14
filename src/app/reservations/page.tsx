@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getAllReservations } from "@/app/actions/getAllReservations";
+import { getMyReservations } from "@/app/(sites)/actions/getMyReservations";
 import { deleteReservation } from "@/app/actions/deleteReservation";
 import { editReservation } from "@/app/actions/editReservation";
 import { Calendar, Users, MapPin, Trash2, } from "lucide-react";
@@ -30,7 +30,7 @@ export default function ReservacionesPage() {
     useEffect(() => {
         async function fetchReservations() {
             try {
-                const data = await getAllReservations();
+                const data = await getMyReservations();
                 setReservations(data);
             } catch (err: any) {
                 setError(err.message || "Error al obtener las reservaciones");
@@ -98,7 +98,7 @@ export default function ReservacionesPage() {
 
     return (
         <div className="max-w-7xl mx-auto mt-10 px-4">
-            <h2 className="text-3xl font-bold mb-8 text-gray-800">Todas las Reservaciones</h2>
+            <h2 className="text-3xl font-bold mb-8 text-gray-800">Mis Reservaciones</h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {reservations.map((res) => (
                     <div
@@ -106,7 +106,7 @@ export default function ReservacionesPage() {
                         className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition p-6 flex flex-col justify-between border border-gray-200"
                     >
                         <div>
-                            <h3 className="text-xl font-semibold text-gray-800 mb-2">{res.destination}</h3>
+                            <h3 className="text-xl font-semibold text-gray-800 mb-2">{res.destination?.name || "Destino"}</h3>
                             <div className="text-gray-600 mb-2">
                                 <p>
                                     <strong>Usuario:</strong> {res.userName || "No registrado"}
@@ -128,10 +128,10 @@ export default function ReservacionesPage() {
                                 </div>
                             </div>
 
-                            {res.Destination && (
+                            {res.destination && (
                                 <div className="flex items-center gap-1 text-gray-600 text-sm mb-3">
                                     <MapPin className="h-4 w-4" />
-                                    {res.Destination.location}
+                                    {res.destination.location}
                                 </div>
                             )}
                         </div>
@@ -170,7 +170,7 @@ export default function ReservacionesPage() {
                                         <DialogTitle>Confirmar Eliminación</DialogTitle>
                                     </DialogHeader>
                                     <p className="my-4">
-                                        ¿Estás seguro de eliminar la reservación de <strong>{res.destination}</strong>?
+                                        ¿Estás seguro de eliminar la reservación de <strong>{res.destination?.name || "este destino"}</strong>?
                                     </p>
                                     <DialogFooter className="flex justify-end gap-2">
                                         <DialogClose asChild>

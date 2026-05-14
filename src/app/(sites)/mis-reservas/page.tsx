@@ -20,7 +20,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export default async function MyReservationsPage() {
-  const reservations = await getMyReservations();
+  const reservations = (await getMyReservations()) ?? [];
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-16 sm:px-6 lg:px-8 animate-in fade-in duration-700">

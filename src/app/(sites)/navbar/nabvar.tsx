@@ -29,7 +29,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { getUserSession, logoutUser } from "@/lib/session";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 
@@ -42,8 +41,14 @@ export function Navbar() {
 
   useEffect(() => {
     async function fetchSession() {
-      const user = await getUserSession();
-      if (user) setSession(user as { name: string; email: string; role?: string });
+      try {
+        const response = await fetch("/api/session");
+        if (!response.ok) return;
+        const data = await response.json();
+        if (data.user) setSession(data.user as { name: string; email: string; role?: string });
+      } catch (error) {
+        console.error("Error fetching session:", error);
+      }
     }
     fetchSession();
 
@@ -55,9 +60,15 @@ export function Navbar() {
   }, []);
 
   const handleLogout = async () => {
-    await logoutUser();
-    setSession(null);
-    router.push("/login");
+    try {
+      const response = await fetch("/api/logout", { method: "POST" });
+      if (response.ok) {
+        setSession(null);
+        router.push("/login");
+      }
+    } catch (error) {
+      console.error("Error logging out:", error);
+    }
   };
 
   const navLinks = [

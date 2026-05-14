@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { 
@@ -20,34 +21,64 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getUserSession, logoutUser } from "@/lib/session";
 
 export default function ProfilePage() {
     const router = useRouter();
     const [user, setUser] = useState<any>(null);
     const [loading, setLoading] = useState(true);
+    const [reservations, setReservations] = useState<any[]>([]);
+    const [reservationsLoading, setReservationsLoading] = useState(true);
+    const [reservationsError, setReservationsError] = useState<string | null>(null);
 
     useEffect(() => {
-        async function fetchUser() {
+        async function fetchData() {
             try {
-                const u = await getUserSession();
-                if (!u) {
+                const [sessionResponse, reservationsResponse] = await Promise.all([
+                    fetch("/api/session", { credentials: "include" }),
+                    fetch("/api/reservations/mine", { credentials: "include" })
+                ]);
+
+                if (!sessionResponse.ok) {
                     router.push("/login");
                     return;
                 }
-                setUser(u);
+
+                const sessionData = await sessionResponse.json();
+                if (!sessionData.user) {
+                    router.push("/login");
+                    return;
+                }
+
+                const reservationsData = reservationsResponse.ok
+                    ? await reservationsResponse.json()
+                    : [];
+
+                setUser(sessionData.user);
+                setReservations(Array.isArray(reservationsData) ? reservationsData : []);
+
+                if (!reservationsResponse.ok) {
+                    setReservationsError("No se pudo cargar la información de reservaciones.");
+                }
             } catch (error) {
-                console.error("Error fetching user:", error);
+                console.error("Error fetching perfil data:", error);
+                setReservationsError("No se pudo cargar la información de reservaciones.");
             } finally {
                 setLoading(false);
+                setReservationsLoading(false);
             }
         }
-        fetchUser();
+        fetchData();
     }, [router]);
 
     const handleLogout = async () => {
-        await logoutUser();
-        router.push("/login");
+        try {
+            const response = await fetch("/api/logout", { method: "POST" });
+            if (response.ok) {
+                router.push("/login");
+            }
+        } catch (error) {
+            console.error("Error logging out:", error);
+        }
     };
 
     if (loading) {
@@ -191,16 +222,72 @@ export default function ProfilePage() {
                                 <CardTitle className="text-xl">Actividad Reciente</CardTitle>
                                 <CardDescription>Tus últimas rutas y reservaciones en un solo lugar.</CardDescription>
                             </CardHeader>
-                            <CardContent className="flex flex-col items-center justify-center py-12 text-center">
+                            <CardContent className="space-y-6">
+                        {reservationsLoading ? (
+                            <div className="space-y-4">
+                                <Skeleton className="h-14 w-full rounded-3xl" />
+                                <Skeleton className="h-14 w-full rounded-3xl" />
+                                <Skeleton className="h-14 w-full rounded-3xl" />
+                            </div>
+                        ) : reservationsError ? (
+                            <div className="text-center py-12">
+                                <p className="text-red-500 font-semibold">{reservationsError}</p>
+                            </div>
+                        ) : reservations.length === 0 ? (
+                            <div className="flex flex-col items-center justify-center py-12 text-center">
                                 <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-4">
                                     <CreditCard className="w-8 h-8 text-slate-300" />
                                 </div>
-                                <h3 className="text-slate-900 font-semibold mb-1">Sin reservaciones aún</h3>
-                                <p className="text-slate-500 text-sm max-w-[240px]">Parece que aún no has realizado ninguna reservación. ¡Empieza a explorar ahora!</p>
-                                <Button variant="link" className="mt-4 text-blue-600 font-semibold hover:no-underline hover:text-blue-700">
+                                <h3 className="text-slate-900 font-semibold mb-1">Aún no tienes reservaciones</h3>
+                                <p className="text-slate-500 text-sm max-w-[280px]">Parece que aún no has realizado ninguna reservación. ¡Explora destinos y reserva tu próxima aventura!</p>
+                                <Link href="/explorar" className="mt-4 text-blue-600 font-semibold hover:text-blue-700">
                                     Ver destinos populares →
-                                </Button>
-                            </CardContent>
+                                </Link>
+                            </div>
+                        ) : (
+                            <div className="space-y-4">
+                                {reservations.map((res) => (
+                                    <Card key={res.id} className="border-none shadow-xl bg-white/90 backdrop-blur-sm">
+                                        <CardContent className="space-y-4">
+                                            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                                                <div>
+                                                    <p className="text-sm uppercase tracking-[0.2em] text-slate-400 font-bold">Destino</p>
+                                                    <h3 className="text-2xl font-black text-slate-900">{res.destination?.name || "Destino"}</h3>
+                                                    <p className="text-sm text-slate-500 mt-1">{res.destination?.location || "Ubicación desconocida"}</p>
+                                                </div>
+                                                <Badge className={"px-3 py-1 rounded-full font-black text-[10px] uppercase border-none " + (res.status === "Pendiente" ? "bg-amber-100 text-amber-700" : res.status === "Confirmado" ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700")}>{res.status}</Badge>
+                                            </div>
+
+                                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-slate-600 text-sm">
+                                                <div className="rounded-3xl bg-slate-50 p-4">
+                                                    <p className="font-bold text-slate-900">Fecha de inicio</p>
+                                                    <p>{new Date(res.startDate).toLocaleDateString("es-NI", { year: "numeric", month: "long", day: "numeric" })}</p>
+                                                </div>
+                                                <div className="rounded-3xl bg-slate-50 p-4">
+                                                    <p className="font-bold text-slate-900">Invitados</p>
+                                                    <p>{res.guests} personas</p>
+                                                </div>
+                                                <div className="rounded-3xl bg-slate-50 p-4">
+                                                    <p className="font-bold text-slate-900">Solicitado el</p>
+                                                    <p>{new Date(res.createdAt).toLocaleDateString("es-NI", { year: "numeric", month: "long", day: "numeric" })}</p>
+                                                </div>
+                                            </div>
+
+                                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                                                <div className="text-slate-500 text-sm">
+                                                    <p><span className="font-bold text-slate-900">Nombre:</span> {res.userName}</p>
+                                                    <p><span className="font-bold text-slate-900">Correo:</span> {res.userEmail}</p>
+                                                </div>
+                                                <Link href={`/destinos/${res.destinationId}`} className="text-blue-600 font-semibold hover:text-blue-700">
+                                                    Ver detalles
+                                                </Link>
+                                            </div>
+                                        </CardContent>
+                                    </Card>
+                                ))}
+                            </div>
+                        )}
+                    </CardContent>
                         </Card>
                     </TabsContent>
 
