@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import Image from "next/image";
 import { loginUser } from "@/app/actions/loginUser";
 
 
@@ -13,8 +14,12 @@ export default function LoginPage() {
     try {
       setError(null);
       await loginUser(formData);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("Ocurrió un error inesperado.");
+      }
     }
   }
 
@@ -22,10 +27,12 @@ export default function LoginPage() {
     <div className='relative flex min-h-screen items-center justify-center overflow-hidden'>
       {/* Fondo */}
       <div className='absolute inset-0 z-0'>
-        <img
-          src='./atardecer.jpg'
+        <Image
+          src='/atardecer.jpg'
           alt='Nicaragua landscape'
-          className='h-full w-full object-cover'
+          fill
+          className='object-cover'
+          priority
         />
         <div className='absolute inset-0 bg-black/30' />
       </div>
@@ -97,34 +104,38 @@ export default function LoginPage() {
         <div className='hidden items-center justify-center lg:flex'>
           <div className='grid grid-cols-2 gap-4'>
             <div className='space-y-4'>
-              <div className='overflow-hidden rounded-3xl'>
-                <img
+              <div className='relative overflow-hidden rounded-3xl w-full h-64'>
+                <Image
                   src='/catedral_Leon_Nicaragua.jpg'
                   alt='Catedral de Granada'
-                  className='h-64 w-full object-cover'
+                  fill
+                  className='object-cover'
                 />
               </div>
-              <div className='overflow-hidden rounded-3xl'>
-                <img
+              <div className='relative overflow-hidden rounded-3xl w-full h-64'>
+                <Image
                   src='/playas.jpg'
                   alt='Vista aérea de ciudad colonial'
-                  className='h-64 w-full object-cover'
+                  fill
+                  className='object-cover'
                 />
               </div>
             </div>
             <div className='space-y-4'>
-              <div className='overflow-hidden rounded-3xl'>
-                <img
+              <div className='relative overflow-hidden rounded-3xl w-full h-64'>
+                <Image
                   src='/iglesias-catolicas-nicaragua-12.webp'
                   alt='Playas de Nicaragua'
-                  className='h-64 w-full object-cover'
+                  fill
+                  className='object-cover'
                 />
               </div>
-              <div className='overflow-hidden rounded-3xl'>
-                <img
-                  src='castillo.webp'
+              <div className='relative overflow-hidden rounded-3xl w-full h-64'>
+                <Image
+                  src='/castillo.webp'
                   alt='Iglesia colonial'
-                  className='h-64 w-full object-cover'
+                  fill
+                  className='object-cover'
                 />
               </div>
             </div>

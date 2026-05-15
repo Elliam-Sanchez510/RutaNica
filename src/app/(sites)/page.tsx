@@ -1,6 +1,7 @@
 import { getFeaturedDestinations } from "./actions/getFeaturedDestinations";
 import { MapPin, ArrowRight, ImageIcon } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export default async function Home() {
@@ -65,10 +66,11 @@ export default async function Home() {
                 <div className='overflow-hidden rounded-[2.5rem] bg-white border border-slate-100 shadow-sm transition-all duration-500 hover:shadow-2xl hover:-translate-y-2'>
                   <div className="relative h-72 w-full overflow-hidden">
                     {dest.image ? (
-                      <img
+                      <Image
                         src={dest.image}
                         alt={dest.name}
-                        className='h-full w-full object-cover transition-transform duration-700 group-hover:scale-110'
+                        fill
+                        className='object-cover transition-transform duration-700 group-hover:scale-110'
                       />
                     ) : (
                       <div className="h-full w-full bg-slate-100 flex items-center justify-center text-slate-300">
@@ -146,7 +148,7 @@ export default async function Home() {
   );
 }
 
-function RouteCard({ title, desc, icon }: any) {
+function RouteCard({ title, desc, icon }: { title: string; desc: string; icon: string }) {
   return (
     <div className='group rounded-[2.5rem] bg-white p-10 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 border border-slate-100'>
       <div className="text-4xl mb-6">{icon}</div>
@@ -163,7 +165,7 @@ function RouteCard({ title, desc, icon }: any) {
   );
 }
 
-function Badge({ children, variant, className }: any) {
+function Badge({ children, className }: { children: React.ReactNode; variant?: string; className?: string }) {
   return (
     <div className={cn("inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2", className)}>
       {children}
@@ -171,7 +173,7 @@ function Badge({ children, variant, className }: any) {
   );
 }
 
-function Button({ children, variant, className }: any) {
+function Button({ children, className }: { children: React.ReactNode; variant?: string; className?: string }) {
   return (
     <button className={cn("inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50", className)}>
       {children}
