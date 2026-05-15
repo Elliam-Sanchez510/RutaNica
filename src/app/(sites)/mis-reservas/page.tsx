@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export default async function MyReservationsPage() {
@@ -37,17 +38,17 @@ export default async function MyReservationsPage() {
                 {/* Destination Image */}
                 <div className="w-full md:w-64 h-48 md:h-auto relative overflow-hidden">
                   {res.destination.image ? (
-                    <img 
+                    <Image 
                       src={res.destination.image} 
                       alt={res.destination.name} 
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                   ) : (
                     <div className="h-full w-full bg-slate-100 flex items-center justify-center text-slate-300">
                       <ImageIcon className="h-10 w-10" />
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
                 </div>
 
                 {/* Info Area */}

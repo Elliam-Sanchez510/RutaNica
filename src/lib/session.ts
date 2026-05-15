@@ -2,7 +2,13 @@
 
 import { cookies } from "next/headers";
 import { jwtVerify, SignJWT } from "jose";
-import prisma from "@/lib/db";
+
+export interface UserSession {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+}
 
 const SECRET_KEY = new TextEncoder().encode(process.env.JWT_SECRET || "clave_super_secreta");
 const COOKIE_NAME = "user_session";
@@ -15,7 +21,7 @@ export async function getUserSession() {
 
     try {
         const { payload } = await jwtVerify(token, SECRET_KEY);
-        return payload.user as any;
+        return payload.user as UserSession;
     } catch {
         return null;
     }
@@ -28,7 +34,7 @@ export async function getAdminSession() {
 
     try {
         const { payload } = await jwtVerify(token, SECRET_KEY);
-        const user = payload.user as any;
+        const user = payload.user as UserSession;
         
         // Verificación estricta de rol ADMIN
         if (user.role !== "ADMIN") return null;
@@ -50,7 +56,7 @@ export async function logoutAdmin() {
 }
 
 // Crear sesión después del login (público)
-export async function createUserSession(user: { id: number; name: string; email: string; role: string }) {
+export async function createUserSession(user: UserSession) {
     const token = await new SignJWT({ user })
         .setProtectedHeader({ alg: "HS256" })
         .setExpirationTime("7d")
@@ -65,7 +71,7 @@ export async function createUserSession(user: { id: number; name: string; email:
 }
 
 // Crear sesión admin
-export async function createAdminSession(user: { id: number; name: string; email: string; role: string }) {
+export async function createAdminSession(user: UserSession) {
     const token = await new SignJWT({ user })
         .setProtectedHeader({ alg: "HS256" })
         .setExpirationTime("1d") // Sesión admin más corta por seguridad
