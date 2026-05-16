@@ -38,6 +38,7 @@ export async function loginAdmin(prevState: any, formData: FormData) {
             name: user.name || "Admin",
             email: user.email || "",
             role: user.role,
+            image: user.image,
         });
         
         return { success: true };

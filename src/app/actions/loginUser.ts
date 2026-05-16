@@ -11,7 +11,7 @@ export async function loginUser(formData: FormData) {
     const password = formData.get("password") as string;
 
     if (!email || !password) {
-        throw new Error("Por favor ingresa todos los campos.");
+        return { error: "Por favor ingresa todos los campos." };
     }
 
     const user = await prisma.user.findUnique({
@@ -19,12 +19,12 @@ export async function loginUser(formData: FormData) {
     });
 
     if (!user) {
-        throw new Error("Usuario no encontrado.");
+        return { error: "Usuario no encontrado." };
     }
 
     const valid = await bcrypt.compare(password, user.password);
     if (!valid) {
-        throw new Error("Contraseña incorrecta.");
+        return { error: "Contraseña incorrecta." };
     }
 
     // ✅ Crea la cookie de sesión
@@ -33,6 +33,7 @@ export async function loginUser(formData: FormData) {
         name: user.name || "",
         email: user.email || "",
         role: user.role,
+        image: user.image,
     });
 
     redirect("/");

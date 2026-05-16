@@ -16,14 +16,10 @@ export default function RegistroPage() {
 
     const formData = new FormData(e.currentTarget);
 
-    try {
-      const res = await registerUser(formData);
-      if (res.success) {
-        setMessage("✅ Usuario registrado correctamente");
-      }
-    } catch (err: any) {
-      setMessage("❌ " + err.message);
-    } finally {
+    const result = await registerUser(formData);
+    
+    if (result?.error) {
+      setMessage("❌ " + result.error);
       setLoading(false);
     }
   }

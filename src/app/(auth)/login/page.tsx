@@ -11,15 +11,11 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
 
   async function handleSubmit(formData: FormData) {
-    try {
-      setError(null);
-      await loginUser(formData);
-    } catch (err) {
-      if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError("Ocurrió un error inesperado.");
-      }
+    setError(null);
+    const result = await loginUser(formData);
+    
+    if (result?.error) {
+      setError(result.error);
     }
   }
 

@@ -10,7 +10,7 @@ export async function registerUser(formData: FormData) {
     const password = formData.get("password")?.toString();
 
     if (!name || !email || !password) {
-        throw new Error("Todos los campos son obligatorios.");
+        return { error: "Todos los campos son obligatorios." };
     }
 
     const existingUser = await prisma.user.findUnique({
@@ -18,14 +18,14 @@ export async function registerUser(formData: FormData) {
     });
 
     if (existingUser) {
-        throw new Error("El correo ya está registrado.");
+        return { error: "El correo ya está registrado." };
     }
 
     // Hashear la contraseña
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // Crear usuario
-    const newUser = await prisma.user.create({
+    await prisma.user.create({
         data: {
             name,
             email,
@@ -35,6 +35,4 @@ export async function registerUser(formData: FormData) {
 
     // Redirigir automáticamente al login
     redirect("/login");
-
-    return { success: true, user: newUser };
 }

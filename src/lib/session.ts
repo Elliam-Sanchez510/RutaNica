@@ -8,9 +8,10 @@ export interface UserSession {
   name: string;
   email: string;
   role: string;
+  image?: string | null;
 }
 
-const SECRET_KEY = new TextEncoder().encode(process.env.JWT_SECRET || "clave_super_secreta");
+const SECRET_KEY = new TextEncoder().encode(process.env.AUTH_SECRET || "clave_super_secreta");
 const COOKIE_NAME = "user_session";
 const ADMIN_COOKIE_NAME = "admin_session";
 
