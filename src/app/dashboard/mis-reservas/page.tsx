@@ -1,20 +1,15 @@
 import { getReceivedReservations } from "../actions/dashboardActions";
-import { 
-  Card, 
-  CardContent, 
-  CardHeader, 
-  CardTitle, 
-  CardDescription 
+import {
+  Card,
+  CardContent,
 } from "@/components/ui/card";
-import { 
-  Calendar, 
-  Users, 
-  Phone, 
-  Mail, 
+import {
+  Calendar,
+  Users,
+  Phone,
+  Mail,
   MapPin,
   Clock,
-  CheckCircle2,
-  XCircle,
   Search,
   Filter
 } from "lucide-react";
@@ -41,8 +36,8 @@ export default async function MisReservasPage() {
       <div className="flex flex-col md:flex-row gap-4 bg-white p-4 rounded-3xl shadow-sm border border-slate-100">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-          <Input 
-            placeholder="Buscar por nombre de cliente o destino..." 
+          <Input
+            placeholder="Buscar por nombre de cliente o destino..."
             className="pl-10 bg-slate-50 border-none rounded-2xl h-12 w-full"
           />
         </div>
@@ -65,8 +60,8 @@ export default async function MisReservasPage() {
                 {/* Status Indicator Bar */}
                 <div className={cn(
                   "w-full lg:w-2 h-2 lg:h-auto self-stretch",
-                  res.status === "Pendiente" ? "bg-amber-400" : 
-                  res.status === "Confirmado" ? "bg-emerald-500" : "bg-red-500"
+                  res.status === "Pendiente" ? "bg-amber-400" :
+                    res.status === "Confirmado" ? "bg-emerald-500" : "bg-red-500"
                 )} />
 
                 <div className="flex-1 p-8">
@@ -81,8 +76,8 @@ export default async function MisReservasPage() {
                           <h3 className="text-xl font-bold text-slate-900">{res.userName}</h3>
                           <Badge variant="secondary" className={cn(
                             "text-[10px] uppercase font-black px-2 py-0.5 rounded-md border-none",
-                            res.status === "Pendiente" ? "bg-amber-100 text-amber-700" : 
-                            res.status === "Confirmado" ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"
+                            res.status === "Pendiente" ? "bg-amber-100 text-amber-700" :
+                              res.status === "Confirmado" ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"
                           )}>
                             {res.status}
                           </Badge>
@@ -126,7 +121,7 @@ export default async function MisReservasPage() {
                         {res.destination.name}
                       </div>
                     </div>
-                    
+
                     <ReservationActions id={res.id} currentStatus={res.status} />
                   </div>
                 </div>
