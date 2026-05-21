@@ -37,17 +37,19 @@ export function AddDestinationDialog({
           <Plus className="mr-2 h-5 w-5" /> {buttonText}
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-2xl rounded-3xl sm:rounded-3xl border-none shadow-2xl">
-        <DialogHeader>
-          <DialogTitle className="text-2xl font-black text-slate-900">Publicar Nuevo Destino</DialogTitle>
-          <DialogDescription className="font-medium text-slate-500">
-            Completa la información para que los turistas puedan descubrir tu negocio.
-          </DialogDescription>
-        </DialogHeader>
-        <DestinationForm 
-          categories={categories} 
-          onSuccess={() => setOpen(false)} 
-        />
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden rounded-3xl sm:rounded-3xl border-none shadow-2xl p-0">
+        <div className="overflow-y-auto max-h-[90vh] p-6 sm:p-8">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-black text-slate-900">Publicar Nuevo Destino</DialogTitle>
+            <DialogDescription className="font-medium text-slate-500">
+              Completa la información para que los turistas puedan descubrir tu negocio.
+            </DialogDescription>
+          </DialogHeader>
+          <DestinationForm 
+            categories={categories} 
+            onSuccess={() => setOpen(false)} 
+          />
+        </div>
       </DialogContent>
     </Dialog>
   );

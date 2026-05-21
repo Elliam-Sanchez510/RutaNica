@@ -13,7 +13,6 @@ import {
   Compass,
   UserCircle,
   LogOut,
-  Settings,
   BookIcon,
   ChevronDown,
   Bell,
@@ -25,7 +24,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -34,7 +32,12 @@ import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [session, setSession] = useState<{ name: string; email: string; role?: string } | null>(null);
+  const [session, setSession] = useState<{
+    name: string;
+    email: string;
+    role?: string;
+    image?: string | null;
+  } | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
@@ -45,7 +48,9 @@ export function Navbar() {
         const response = await fetch("/api/session");
         if (!response.ok) return;
         const data = await response.json();
-        if (data.user) setSession(data.user as { name: string; email: string; role?: string });
+        if (data.user) {
+          setSession(data.user as { name: string; email: string; role?: string; image?: string | null });
+        }
       } catch (error) {
         console.error("Error fetching session:", error);
       }
@@ -148,6 +153,7 @@ export function Navbar() {
                   <DropdownMenuTrigger asChild>
                     <button className="flex items-center gap-1 rounded-full p-0.5 transition-all hover:ring-2 hover:ring-blue-100 focus:outline-none">
                       <Avatar className="h-9 w-9 border-2 border-white shadow-md ring-1 ring-slate-200">
+                        <AvatarImage src={session.image || undefined} alt={session.name} />
                         <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-xs font-bold">
                           {session.name.charAt(0).toUpperCase()}
                         </AvatarFallback>
@@ -158,6 +164,7 @@ export function Navbar() {
                   <DropdownMenuContent align="end" className="w-64 mt-3 overflow-hidden rounded-2xl p-2 shadow-2xl border-slate-100/50 backdrop-blur-xl animate-in fade-in-0 zoom-in-95">
                     <div className="flex items-center gap-3 px-3 py-4 bg-slate-50/50 rounded-xl mb-2">
                       <Avatar className="h-10 w-10 border border-white shadow-sm">
+                        <AvatarImage src={session.image || undefined} alt={session.name} />
                         <AvatarFallback className="bg-blue-100 text-blue-600 font-bold">
                           {session.name.charAt(0).toUpperCase()}
                         </AvatarFallback>
@@ -178,14 +185,6 @@ export function Navbar() {
                     </DropdownMenuItem>
                     
                     <DropdownMenuItem asChild className="rounded-lg focus:bg-blue-50 focus:text-blue-600 cursor-pointer py-2.5">
-                      <Link href="/perfil" className="flex w-full items-center gap-3 font-medium">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100/50">
-                          <UserCircle className="h-4 w-4 text-blue-600" />
-                        </div>
-                        Mi Perfil
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild className="rounded-lg focus:bg-blue-50 focus:text-blue-600 cursor-pointer py-2.5">
                       <Link href="/reservations" className="flex w-full items-center gap-3 font-medium">
                         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100/50">
                           <BookIcon className="h-4 w-4 text-orange-600" />
@@ -196,10 +195,10 @@ export function Navbar() {
                     
                     <DropdownMenuItem asChild className="rounded-lg focus:bg-blue-50 focus:text-blue-600 cursor-pointer py-2.5">
                       <Link href="/ajustes" className="flex w-full items-center gap-3 font-medium">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100/50">
-                          <Settings className="h-4 w-4 text-slate-600" />
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100/50">
+                          <UserCircle className="h-4 w-4 text-blue-600" />
                         </div>
-                        Ajustes
+                        Mi cuenta
                       </Link>
                     </DropdownMenuItem>
                     
@@ -260,6 +259,7 @@ export function Navbar() {
               <div className="mt-4 space-y-1 border-t border-slate-100 pt-4">
                 <div className="flex items-center gap-3 px-4 py-2 mb-2">
                   <Avatar className="h-10 w-10 border border-slate-200">
+                    <AvatarImage src={session.image || undefined} alt={session.name} />
                     <AvatarFallback className="bg-blue-50 text-blue-600 font-bold">
                       {session.name.charAt(0).toUpperCase()}
                     </AvatarFallback>
@@ -270,11 +270,11 @@ export function Navbar() {
                   </div>
                 </div>
                 <Link
-                  href="/perfil"
+                  href="/ajustes"
                   className="flex items-center gap-3 rounded-xl px-4 py-3 text-base font-semibold text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-all"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  <UserCircle className="h-5 w-5 text-blue-600" /> Mi Perfil
+                  <UserCircle className="h-5 w-5 text-blue-600" /> Mi cuenta
                 </Link>
                 <Link
                   href="/dashboard"

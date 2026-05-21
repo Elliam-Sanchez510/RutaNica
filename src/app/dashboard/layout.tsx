@@ -57,6 +57,7 @@ export default async function DashboardLayout({
               <DashboardNavLink href="/dashboard" icon={<Home className="h-5 w-5" />} label="Inicio" />
               <DashboardNavLink href="/dashboard/mis-destinos" icon={<MapPin className="h-5 w-5" />} label="Mis Destinos" />
               <DashboardNavLink href="/dashboard/mis-reservas" icon={<CalendarCheck className="h-5 w-5" />} label="Reservaciones" />
+              <DashboardNavLink href="/dashboard/configuracion" icon={<Settings className="h-5 w-5" />} label="Configuracion" />
             </nav>
           </div>
 
@@ -112,9 +113,11 @@ export default async function DashboardLayout({
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator className="my-2" />
-                <DropdownMenuItem className="cursor-pointer rounded-xl py-2 px-3 focus:bg-blue-50 dark:focus:bg-blue-950/30 focus:text-blue-600 transition-colors">
-                  <Settings className="mr-3 h-4 w-4" />
-                  <span className="font-semibold">Mi Perfil</span>
+                <DropdownMenuItem asChild className="cursor-pointer rounded-xl py-2 px-3 focus:bg-blue-50 dark:focus:bg-blue-950/30 focus:text-blue-600 transition-colors">
+                  <Link href="/dashboard/configuracion">
+                    <Settings className="mr-3 h-4 w-4" />
+                    <span className="font-semibold">Mi Perfil</span>
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator className="my-2" />
                 <DropdownMenuItem className="p-0">

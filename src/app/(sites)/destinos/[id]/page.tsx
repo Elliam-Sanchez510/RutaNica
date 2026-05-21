@@ -4,9 +4,7 @@ import { notFound } from "next/navigation";
 import {
   MapPin,
   Tag as TagIcon,
-  Calendar,
   ShieldCheck,
-  User,
   ArrowLeft,
   LayoutDashboard,
   ImageIcon
@@ -47,8 +45,8 @@ export default async function DestinationDetailPage({ params }: { params: { id: 
       </div>
 
       {/* Hero Image Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-        <div className="relative h-[600px] w-full rounded-[3rem] overflow-hidden shadow-2xl group">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        <div className="relative h-[320px] sm:h-[420px] lg:h-[500px] w-full rounded-[2.5rem] sm:rounded-[3rem] overflow-hidden shadow-2xl group">
           {destination.image ? (
             <img
               src={destination.image}
@@ -64,13 +62,13 @@ export default async function DestinationDetailPage({ params }: { params: { id: 
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
 
-          <div className="absolute bottom-12 left-12 right-12">
+          <div className="absolute bottom-8 left-6 right-6 sm:bottom-12 sm:left-12 sm:right-12">
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2 text-white/80 font-bold text-sm bg-white/10 backdrop-blur-md w-fit px-4 py-1.5 rounded-full">
                 <MapPin className="h-4 w-4 text-emerald-400" />
                 {destination.location}
               </div>
-              <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tighter text-balance max-w-4xl">
                 {destination.name}
               </h1>
             </div>

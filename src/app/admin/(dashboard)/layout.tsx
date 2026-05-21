@@ -116,7 +116,7 @@ export default async function AdminLayout({
               <DropdownMenuTrigger className="focus:outline-none">
                 <div className="flex items-center gap-3 p-1.5 pr-4 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all cursor-pointer group">
                   <Avatar className="h-9 w-9 border-2 border-emerald-500/20 transition-all group-hover:border-emerald-500">
-                    <AvatarImage src="" alt={user?.name || "Admin"} />
+                    <AvatarImage src={user?.image || undefined} alt={user?.name || "Admin"} />
                     <AvatarFallback className="bg-gradient-to-br from-emerald-500 to-emerald-700 text-white font-bold text-xs">
                       {user?.name?.charAt(0) || "A"}
                     </AvatarFallback>
@@ -136,13 +136,17 @@ export default async function AdminLayout({
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator className="my-2" />
                 <DropdownMenuGroup className="space-y-1">
-                  <DropdownMenuItem className="cursor-pointer rounded-xl py-2 px-3 focus:bg-emerald-50 dark:focus:bg-emerald-950/30 focus:text-emerald-600 dark:focus:text-emerald-400 transition-colors">
-                    <Users className="mr-3 h-4 w-4" />
-                    <span className="font-semibold">Mi Perfil</span>
+                  <DropdownMenuItem asChild className="cursor-pointer rounded-xl py-2 px-3 focus:bg-emerald-50 dark:focus:bg-emerald-950/30 focus:text-emerald-600 dark:focus:text-emerald-400 transition-colors">
+                    <Link href="/admin/configuracion">
+                      <Users className="mr-3 h-4 w-4" />
+                      <span className="font-semibold">Mi Perfil</span>
+                    </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem className="cursor-pointer rounded-xl py-2 px-3 focus:bg-emerald-50 dark:focus:bg-emerald-950/30 focus:text-emerald-600 dark:focus:text-emerald-400 transition-colors">
-                    <Settings className="mr-3 h-4 w-4" />
-                    <span className="font-semibold">Ajustes</span>
+                  <DropdownMenuItem asChild className="cursor-pointer rounded-xl py-2 px-3 focus:bg-emerald-50 dark:focus:bg-emerald-950/30 focus:text-emerald-600 dark:focus:text-emerald-400 transition-colors">
+                    <Link href="/admin/configuracion">
+                      <Settings className="mr-3 h-4 w-4" />
+                      <span className="font-semibold">Ajustes</span>
+                    </Link>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator className="my-2" />

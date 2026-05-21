@@ -1,35 +1,11 @@
 import { getMyDestinations, getCategories } from "../actions/dashboardActions";
-import { 
-  Card, 
-  CardContent, 
-  CardHeader, 
-  CardTitle, 
-  CardDescription 
-} from "@/components/ui/card";
-import { 
-  Plus, 
-  MapPin, 
-  Tag, 
-  Trash2, 
-  ExternalLink,
-  Search,
-  MoreVertical,
-  ImageIcon
-} from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { MapPin, Search, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogDescription, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogTrigger 
-} from "@/components/ui/dialog";
-import { DestinationForm } from "./DestinationForm";
-import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { AddDestinationDialog } from "./AddDestinationDialog";
+import { PartnerDestinationActions } from "./PartnerDestinationActions";
 
 export default async function MisDestinosPage() {
   const destinations = await getMyDestinations();
@@ -100,17 +76,12 @@ export default async function MisDestinosPage() {
               </p>
 
               <div className="flex items-center justify-between pt-4 border-t border-slate-50">
-                <div className="flex items-center gap-2">
-                  <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full text-slate-400 hover:text-blue-600 hover:bg-blue-50">
-                    <ExternalLink className="h-4 w-4" />
-                  </Button>
-                  <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full text-slate-400 hover:text-red-600 hover:bg-red-50">
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+                <div className="ml-auto">
+                  <PartnerDestinationActions
+                    destination={dest}
+                    categories={categories}
+                  />
                 </div>
-                <Button variant="secondary" className="rounded-xl font-bold text-xs bg-slate-100 text-slate-600 hover:bg-blue-600 hover:text-white transition-all">
-                  Editar Detalle
-                </Button>
               </div>
             </CardContent>
           </Card>

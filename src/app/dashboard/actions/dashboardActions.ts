@@ -124,6 +124,42 @@ export async function createDestination(data: {
 }
 
 /**
+ * Actualiza un destino si pertenece al usuario actual
+ */
+export async function updateDestination(
+    id: number,
+    data: {
+        name: string;
+        location: string;
+        description: string;
+        price: string;
+        categoryId: number;
+        image?: string;
+    }
+) {
+    const user = await getUserSession();
+    if (!user) throw new Error("No autenticado");
+
+    const destination = await prisma.destination.findFirst({
+        where: { id, ownerId: user.id }
+    });
+
+    if (!destination) throw new Error("Destino no encontrado o no autorizado");
+
+    const updatedDestination = await prisma.destination.update({
+        where: { id },
+        data
+    });
+
+    revalidatePath("/dashboard/mis-destinos");
+    revalidatePath("/dashboard");
+    revalidatePath("/");
+    revalidatePath(`/destinos/${id}`);
+
+    return updatedDestination;
+}
+
+/**
  * Elimina un destino si pertenece al usuario actual
  */
 export async function deleteDestination(id: number) {
@@ -136,10 +172,20 @@ export async function deleteDestination(id: number) {
 
     if (!destination) throw new Error("Destino no encontrado o no autorizado");
 
-    await prisma.destination.delete({
-        where: { id }
-    });
+    try {
+        await prisma.destination.delete({
+            where: { id }
+        });
+    } catch (error: any) {
+        if (error?.code === "P2003") {
+            throw new Error("No puedes eliminar este destino porque tiene reservaciones asociadas.");
+        }
+
+        throw error;
+    }
 
     revalidatePath("/dashboard/mis-destinos");
     revalidatePath("/dashboard");
+    revalidatePath("/");
+    revalidatePath(`/destinos/${id}`);
 }
