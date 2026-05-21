@@ -3,7 +3,6 @@
 import prisma from "@/lib/db";
 import { createAdminSession } from "@/lib/session";
 import bcrypt from "bcryptjs";
-import { redirect } from "next/navigation";
 
 export async function loginAdmin(prevState: any, formData: FormData) {
     const email = formData.get("email") as string;
@@ -16,14 +15,15 @@ export async function loginAdmin(prevState: any, formData: FormData) {
     try {
         const user = await prisma.user.findUnique({
             where: { email },
+            include: { role: true },
         });
 
-        if (!user || !user.password) {
+        if (!user || !user.password || !user.role) {
             return { error: "Credenciales de administrador inválidas." };
         }
 
-        // Verificación estricta de rol ADMIN
-        if (user.role !== "ADMIN") {
+        // Verificación estricta de rol Admin
+        if (user.role.roleName !== "Admin") {
             return { error: "No tienes permisos de administrador." };
         }
 
@@ -37,7 +37,7 @@ export async function loginAdmin(prevState: any, formData: FormData) {
             id: user.id,
             name: user.name || "Admin",
             email: user.email || "",
-            role: user.role,
+            role: user.role.roleName,
             image: user.image,
         });
         

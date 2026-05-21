@@ -8,7 +8,6 @@ import {
   Home,
   Bell,
   ChevronRight,
-  Menu,
   PlusCircle
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -23,7 +22,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { getUserSession, logoutUser } from "@/lib/session";
 import { redirect } from "next/navigation";
-import { cn } from "@/lib/utils";
 
 export default async function DashboardLayout({
   children,
@@ -99,7 +97,7 @@ export default async function DashboardLayout({
               <DropdownMenuTrigger asChild>
                 <div className="flex items-center gap-3 p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 transition-all cursor-pointer">
                   <Avatar className="h-9 w-9 border-2 border-white shadow-sm ring-1 ring-slate-200">
-                    <AvatarImage src={user.image} alt={user.name} />
+                    <AvatarImage src={user.image || undefined} alt={user.name} />
                     <AvatarFallback className="bg-blue-100 text-blue-600 font-bold text-xs">
                       {user.name.charAt(0).toUpperCase()}
                     </AvatarFallback>

@@ -3,7 +3,6 @@ import {
   LayoutDashboard, 
   Map, 
   Users, 
-  Star, 
   Settings, 
   LogOut, 
   ShieldCheck, 
@@ -39,9 +38,7 @@ export default async function AdminLayout({
   // Verificación estricta de sesión administrativa
   if (!user) {
     // Si no hay sesión admin, redirigir a login de admin
-    // Evitamos bucle infinito si ya estamos en /admin/login
-    // Pero como este es el layout de /admin, todas las subrutas lo heredan
-    // Necesitamos manejar el login por separado o excluirlo
+    redirect("/admin/login");
   }
 
   return (

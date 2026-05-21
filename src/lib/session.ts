@@ -37,8 +37,8 @@ export async function getAdminSession() {
         const { payload } = await jwtVerify(token, SECRET_KEY);
         const user = payload.user as UserSession;
         
-        // Verificación estricta de rol ADMIN
-        if (user.role !== "ADMIN") return null;
+        // Verificación estricta de rol Admin
+        if (user.role !== "Admin") return null;
         
         return user;
     } catch {

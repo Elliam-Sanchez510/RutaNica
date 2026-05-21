@@ -12,16 +12,17 @@ export async function getAllUsers() {
             orderBy: {
                 id: "desc"
             },
-            select: {
-                id: true,
-                name: true,
-                email: true,
-                image: true,
+            include: {
                 role: true,
-                // Puedes añadir más campos aquí si es necesario
             }
         });
-        return users;
+        return users.map(user => ({
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            image: user.image,
+            role: user.role.roleName,
+        }));
     } catch (error) {
         console.error("Error al obtener usuarios:", error);
         throw new Error("No se pudieron cargar los usuarios.");

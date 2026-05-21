@@ -2,7 +2,6 @@ import { getAllUsers } from "../../actions/usuarios/getUser";
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -65,7 +64,7 @@ export default async function AdminUsuariosPage() {
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-black text-zinc-900 dark:text-white">
-              {users.filter(u => u.role === "ADMIN").length}
+              {users.filter(u => u.role === "Admin").length}
             </div>
             <p className="text-xs text-zinc-500 mt-1">Usuarios con permisos elevados</p>
           </CardContent>
@@ -138,8 +137,8 @@ export default async function AdminUsuariosPage() {
                     </TableCell>
                     <TableCell className="px-6 py-4 text-center">
                       <Badge 
-                        variant={user.role === "ADMIN" ? "default" : "secondary"}
-                        className={user.role === "ADMIN" 
+                        variant={user.role === "Admin" ? "default" : "secondary"}
+                        className={user.role === "Admin" 
                           ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 border-none px-3 py-1 font-bold tracking-tighter" 
                           : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border-none px-3 py-1 font-bold tracking-tighter"
                         }

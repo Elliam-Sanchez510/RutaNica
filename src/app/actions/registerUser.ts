@@ -24,12 +24,22 @@ export async function registerUser(formData: FormData) {
     // Hashear la contraseña
     const hashedPassword = await bcrypt.hash(password, 10);
 
+    // Obtener rol 'User'
+    const userRole = await prisma.role.findUnique({
+        where: { roleName: "User" },
+    });
+
+    if (!userRole) {
+        return { error: "El rol de usuario no existe en la base de datos." };
+    }
+
     // Crear usuario
     await prisma.user.create({
         data: {
             name,
             email,
             password: hashedPassword,
+            roleId: userRole.id,
         },
     });
 

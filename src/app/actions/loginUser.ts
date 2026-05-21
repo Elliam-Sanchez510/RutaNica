@@ -16,9 +16,10 @@ export async function loginUser(formData: FormData) {
 
     const user = await prisma.user.findUnique({
         where: { email },
+        include: { role: true },
     });
 
-    if (!user) {
+    if (!user || !user.role) {
         return { error: "Usuario no encontrado." };
     }
 
@@ -32,7 +33,7 @@ export async function loginUser(formData: FormData) {
         id: user.id,
         name: user.name || "",
         email: user.email || "",
-        role: user.role,
+        role: user.role.roleName,
         image: user.image,
     });
 
