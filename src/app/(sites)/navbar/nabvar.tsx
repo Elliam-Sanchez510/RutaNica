@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { UserThemeToggle } from "@/components/UserThemeToggle";
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -87,7 +88,7 @@ export function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out",
         scrolled 
-          ? "top-2 mx-4 rounded-2xl border border-white/20 bg-white/70 shadow-lg backdrop-blur-xl" 
+          ? "top-2 mx-4 rounded-2xl border border-white/20 bg-white/70 shadow-lg backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/75"
           : "top-0 border-b border-transparent bg-transparent"
       )}
     >
@@ -116,13 +117,13 @@ export function Navbar() {
                     className={cn(
                       "group relative flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-all duration-300",
                       isActive 
-                        ? "bg-blue-50 text-blue-600 shadow-sm shadow-blue-100" 
-                        : "text-slate-600 hover:bg-slate-100/50 hover:text-blue-600"
+                        ? "bg-blue-50 text-blue-600 shadow-sm shadow-blue-100 dark:bg-blue-950/40 dark:text-blue-300 dark:shadow-none"
+                        : "text-slate-600 hover:bg-slate-100/50 hover:text-blue-600 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-blue-300"
                     )}
                   >
                     <link.icon className={cn(
                       "h-4 w-4 transition-transform group-hover:scale-110",
-                      isActive ? "text-blue-600" : "text-slate-400 group-hover:text-blue-500"
+                      isActive ? "text-blue-600 dark:text-blue-300" : "text-slate-400 group-hover:text-blue-500 dark:text-slate-500 dark:group-hover:text-blue-300"
                     )} />
                     {link.label}
                     {isActive && (
@@ -137,6 +138,8 @@ export function Navbar() {
           {/* Acciones */}
           <div className="flex items-center gap-2">
             <div className="hidden items-center gap-2 md:flex">
+              <UserThemeToggle />
+
               <Button variant="ghost" size="icon" className="relative rounded-full text-slate-500 hover:bg-slate-100 hover:text-blue-600 transition-colors">
                 <Bell className="h-5 w-5" />
                 <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-red-500 border-2 border-white" />
@@ -149,7 +152,7 @@ export function Navbar() {
               ) : (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="flex items-center gap-1 rounded-full p-0.5 transition-all hover:ring-2 hover:ring-blue-100 focus:outline-none">
+                    <button className="flex items-center gap-1 rounded-full p-0.5 transition-all hover:ring-2 hover:ring-blue-100 dark:hover:ring-slate-700 focus:outline-none">
                       <Avatar className="h-9 w-9 border-2 border-white shadow-md ring-1 ring-slate-200">
                         <AvatarImage src={session.image || undefined} alt={session.name} />
                         <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-xs font-bold">
@@ -159,8 +162,8 @@ export function Navbar() {
                       <ChevronDown className="h-4 w-4 text-slate-400" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-64 mt-3 overflow-hidden rounded-2xl p-2 shadow-2xl border-slate-100/50 backdrop-blur-xl animate-in fade-in-0 zoom-in-95">
-                    <div className="flex items-center gap-3 px-3 py-4 bg-slate-50/50 rounded-xl mb-2">
+                  <DropdownMenuContent align="end" className="w-64 mt-3 overflow-hidden rounded-2xl p-2 shadow-2xl border-slate-100/50 backdrop-blur-xl animate-in fade-in-0 zoom-in-95 dark:border-slate-800 dark:bg-slate-900">
+                    <div className="flex items-center gap-3 px-3 py-4 bg-slate-50/50 rounded-xl mb-2 dark:bg-slate-800/70">
                       <Avatar className="h-10 w-10 border border-white shadow-sm">
                         <AvatarImage src={session.image || undefined} alt={session.name} />
                         <AvatarFallback className="bg-blue-100 text-blue-600 font-bold">
@@ -168,7 +171,7 @@ export function Navbar() {
                         </AvatarFallback>
                       </Avatar>
                       <div className="flex flex-col space-y-0.5">
-                        <p className="text-sm font-bold leading-none text-slate-900">{session.name}</p>
+                        <p className="text-sm font-bold leading-none text-slate-900 dark:text-slate-100">{session.name}</p>
                         <p className="text-[11px] leading-none text-slate-500 truncate max-w-[140px]">{session.email}</p>
                       </div>
                     </div>
@@ -200,7 +203,7 @@ export function Navbar() {
                       </Link>
                     </DropdownMenuItem>
                     
-                    <DropdownMenuSeparator className="my-2 bg-slate-100" />
+                    <DropdownMenuSeparator className="my-2 bg-slate-100 dark:bg-slate-800" />
                     
                     <DropdownMenuItem 
                       onClick={handleLogout}
@@ -219,7 +222,7 @@ export function Navbar() {
             {/* Menú móvil */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100/50 text-slate-600 hover:bg-slate-200 transition-colors md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100/50 text-slate-600 hover:bg-slate-200 transition-colors md:hidden dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               aria-label="Toggle menu"
             >
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -230,8 +233,11 @@ export function Navbar() {
 
       {/* Menú móvil desplegable */}
       {isMenuOpen && (
-        <div className="border-t border-slate-100 bg-white/95 backdrop-blur-xl md:hidden overflow-hidden rounded-b-2xl animate-in slide-in-from-top-4 duration-300">
+        <div className="border-t border-slate-100 bg-white/95 backdrop-blur-xl md:hidden overflow-hidden rounded-b-2xl animate-in slide-in-from-top-4 duration-300 dark:border-slate-800 dark:bg-slate-950/95">
           <div className="space-y-1 px-4 pb-6 pt-4">
+            <div className="flex items-center justify-end pb-2">
+              <UserThemeToggle />
+            </div>
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (

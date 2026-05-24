@@ -10,6 +10,8 @@ import {
   ChevronRight,
   PlusCircle
 } from "lucide-react";
+import { UserThemeProvider } from "@/components/UserThemeProvider";
+import { UserThemeToggle } from "@/components/UserThemeToggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { 
   DropdownMenu, 
@@ -35,7 +37,7 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <UserThemeProvider className="flex bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       {/* Sidebar */}
       <aside className="w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex-shrink-0 flex flex-col fixed inset-y-0 z-50 transition-all duration-300">
         <div className="h-20 flex items-center px-8 border-b border-slate-100 dark:border-slate-800/50">
@@ -87,6 +89,8 @@ export default async function DashboardLayout({
           </div>
           
           <div className="flex items-center gap-4">
+            <UserThemeToggle />
+
             <Button variant="ghost" size="icon" className="relative text-slate-500 hover:text-blue-600 rounded-full">
               <Bell className="h-5 w-5" />
               <span className="absolute top-2.5 right-2.5 h-2 w-2 bg-blue-500 rounded-full border-2 border-white dark:border-slate-950"></span>
@@ -140,7 +144,7 @@ export default async function DashboardLayout({
           </div>
         </div>
       </main>
-    </div>
+    </UserThemeProvider>
   );
 }
 
