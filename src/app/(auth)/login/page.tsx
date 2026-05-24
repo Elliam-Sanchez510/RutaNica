@@ -5,17 +5,49 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
 import { loginUser } from "@/app/actions/loginUser";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { Compass, Loader2 } from "lucide-react";
 
 
 export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
+  const [isPending, setIsPending] = useState(false);
+  const router = useRouter();
 
   async function handleSubmit(formData: FormData) {
     setError(null);
-    const result = await loginUser(formData);
-    
-    if (result?.error) {
-      setError(result.error);
+    setIsPending(true);
+    try {
+      const result = await loginUser(formData);
+      
+      if (result?.error) {
+        setError(result.error);
+        setIsPending(false);
+      } else if (result?.success) {
+        toast.custom(() => (
+          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-4 rounded-2xl shadow-2xl border border-blue-500/30 flex items-center gap-3 w-80 animate-in slide-in-from-bottom-5 duration-300">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20 text-white backdrop-blur-sm">
+              <Compass className="h-5 w-5 animate-spin" style={{ animationDuration: '3s' }} />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-bold text-sm">¡Inicio de sesión exitoso!</span>
+              <span className="text-xs text-blue-100 font-medium">
+                Has iniciado sesión correctamente.
+              </span>
+            </div>
+          </div>
+        ), { position: "bottom-right" });
+
+        setTimeout(() => {
+          router.push("/");
+          router.refresh();
+        }, 1500);
+      }
+    } catch (e) {
+      console.error(e);
+      setError("Algo salió mal. Inténtalo de nuevo.");
+      setIsPending(false);
     }
   }
 
@@ -71,8 +103,16 @@ export default function LoginPage() {
               <Button
                 type='submit'
                 className='w-full rounded-full border-2 border-white bg-transparent py-6 text-base font-semibold text-white transition-all hover:bg-white/20'
+                disabled={isPending}
               >
-                Iniciar
+                {isPending ? (
+                  <div className="flex items-center gap-2">
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                    <span>Iniciando...</span>
+                  </div>
+                ) : (
+                  "Iniciar"
+                )}
               </Button>
             </form>
 

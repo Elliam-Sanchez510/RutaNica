@@ -3,7 +3,6 @@
 import prisma from "@/lib/db";
 import { createUserSession } from "@/lib/session";
 import bcrypt from "bcryptjs";
-import { redirect } from "next/navigation";
 // import { createSession } from "@/lib/session";
 
 export async function loginUser(formData: FormData) {
@@ -37,5 +36,5 @@ export async function loginUser(formData: FormData) {
         image: user.image,
     });
 
-    redirect("/");
+    return { success: true, name: user.name, role: user.role.roleName };
 }

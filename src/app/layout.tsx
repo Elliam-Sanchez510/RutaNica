@@ -31,7 +31,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Toaster position="top-center" richColors />
+        <Toaster position="bottom-right" richColors />
         <main>{children}</main>
         <Footer />
       </body>

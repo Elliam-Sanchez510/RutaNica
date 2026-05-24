@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ShieldCheck, AlertCircle, Loader2 } from "lucide-react";
 import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 
 export default function AdminLoginPage() {
     const [state, formAction, isPending] = useActionState(loginAdmin, null);
@@ -15,8 +16,25 @@ export default function AdminLoginPage() {
 
     useEffect(() => {
         if (state?.success) {
-            router.push("/admin");
-            router.refresh();
+            toast.custom(() => (
+              <div className="bg-zinc-900 text-white p-4 rounded-2xl shadow-2xl border border-emerald-500/30 flex items-center gap-3 w-80 animate-in slide-in-from-bottom-5 duration-300">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-bold text-sm text-emerald-400">Acceso Autorizado</span>
+                  <span className="text-xs text-zinc-400 font-medium">
+                    Has iniciado sesión correctamente como Administrador.
+                  </span>
+                </div>
+              </div>
+            ), { position: "bottom-right" });
+
+            const timer = setTimeout(() => {
+                router.push("/admin");
+                router.refresh();
+            }, 1500);
+            return () => clearTimeout(timer);
         }
     }, [state, router]);
 
@@ -58,7 +76,7 @@ export default function AdminLoginPage() {
                                 />
                             </div>
                             <div className="grid gap-2">
-                                <Label htmlFor="password" name="password" className="text-zinc-400 font-bold text-xs uppercase tracking-widest ml-1">Contraseña</Label>
+                                <Label htmlFor="password" className="text-zinc-400 font-bold text-xs uppercase tracking-widest ml-1">Contraseña</Label>
                                 <Input
                                     id="password"
                                     name="password"

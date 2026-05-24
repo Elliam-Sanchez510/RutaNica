@@ -64,9 +64,8 @@ RutaNica permite a los usuarios descubrir, explorar y conocer lugares turístico
 - Haz clic en un lugar para abrir su ficha completa.
 - Revisa fotos, descripción, ubicación y comentarios.
 
-### ❤️ Paso 4: Guardar y compartir
+### ❤️ Paso 4: Guardar en favoritos
 - Guarda el lugar en tus favoritos.
-- Comparte con amigos para planear visitas juntos.
 
 ---
 

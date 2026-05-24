@@ -8,7 +8,6 @@ import {
   X,
   MapPin,
   Tag,
-  Users,
   Map,
   Compass,
   UserCircle,
@@ -81,7 +80,6 @@ export function Navbar() {
     { href: "/rutas", label: "Rutas", icon: Map },
     { href: "/actividades", label: "Actividades", icon: Compass },
     { href: "/promociones", label: "Promociones", icon: Tag },
-    { href: "/amigos", label: "Amigos", icon: Users },
   ];
 
   return (
