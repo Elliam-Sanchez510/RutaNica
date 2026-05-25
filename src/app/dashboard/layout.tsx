@@ -24,6 +24,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { getUserSession, logoutUser } from "@/lib/session";
 import { redirect } from "next/navigation";
+import { getCategories } from "./actions/dashboardActions";
+import { AddDestinationDialog } from "./mis-destinos/AddDestinationDialog";
 
 export default async function DashboardLayout({
   children,
@@ -31,6 +33,7 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   const user = await getUserSession();
+  const categories = await getCategories();
   
   if (!user) {
     redirect("/login");
@@ -65,10 +68,15 @@ export default async function DashboardLayout({
 
           <div className="mt-8 px-4">
             <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4">Acciones Rápidas</p>
-            <Link href="/dashboard/mis-destinos?new=true" className="flex items-center gap-3 px-4 py-3 bg-blue-600 text-white rounded-xl font-bold text-sm shadow-md shadow-blue-500/20 hover:bg-blue-700 transition-all active:scale-95 group">
-              <PlusCircle className="h-5 w-5 transition-transform group-hover:rotate-90" />
-              Publicar Nuevo
-            </Link>
+            <AddDestinationDialog 
+              categories={categories}
+              customTrigger={
+                <button className="flex items-center gap-3 w-full px-4 py-3 bg-blue-600 text-white rounded-xl font-bold text-sm shadow-md shadow-blue-500/20 hover:bg-blue-700 transition-all active:scale-95 group">
+                  <PlusCircle className="h-5 w-5 transition-transform group-hover:rotate-90" />
+                  Publicar Nuevo
+                </button>
+              }
+            />
           </div>
         </div>
 

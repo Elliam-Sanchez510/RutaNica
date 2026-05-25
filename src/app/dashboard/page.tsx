@@ -1,4 +1,5 @@
-import { getPartnerStats, getReceivedReservations } from "./actions/dashboardActions";
+import { getPartnerStats, getReceivedReservations, getCategories } from "./actions/dashboardActions";
+import { AddDestinationDialog } from "./mis-destinos/AddDestinationDialog";
 import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import {
@@ -18,6 +19,7 @@ import Link from "next/link";
 export default async function DashboardPage() {
   const stats = await getPartnerStats();
   const recentReservations = await getReceivedReservations();
+  const categories = await getCategories();
 
   return (
     <div className="space-y-10 animate-in fade-in duration-700">
@@ -136,9 +138,14 @@ export default async function DashboardPage() {
               <CardDescription className="text-blue-100 font-medium">Empieza a recibir turistas hoy mismo publicando tu lugar favorito.</CardDescription>
             </CardHeader>
             <CardContent>
-              <Button asChild className="bg-white text-blue-600 hover:bg-blue-50 rounded-xl font-black px-8">
-                <Link href="/dashboard/mis-destinos?new=true">Publicar ahora</Link>
-              </Button>
+              <AddDestinationDialog
+                categories={categories}
+                customTrigger={
+                  <Button className="bg-white text-blue-600 hover:bg-blue-50 rounded-xl font-black px-8">
+                    Publicar ahora
+                  </Button>
+                }
+              />
             </CardContent>
           </Card>
 

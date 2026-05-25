@@ -22,20 +22,26 @@ interface Category {
 export function AddDestinationDialog({ 
   categories, 
   buttonText = "Publicar Nuevo",
-  className
+  className,
+  customTrigger
 }: { 
   categories: Category[];
   buttonText?: string;
   className?: string;
+  customTrigger?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className={cn("bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold shadow-lg shadow-blue-600/20 px-6 h-12", className)}>
-          <Plus className="mr-2 h-5 w-5" /> {buttonText}
-        </Button>
+        {customTrigger ? (
+          customTrigger
+        ) : (
+          <Button className={cn("bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold shadow-lg shadow-blue-600/20 px-6 h-12", className)}>
+            <Plus className="mr-2 h-5 w-5" /> {buttonText}
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden rounded-3xl sm:rounded-3xl border-none shadow-2xl p-0">
         <div className="overflow-y-auto max-h-[90vh] p-6 sm:p-8">

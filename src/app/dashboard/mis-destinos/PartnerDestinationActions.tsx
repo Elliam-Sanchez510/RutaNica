@@ -13,6 +13,17 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { deleteDestination } from "../actions/dashboardActions";
 import { DestinationForm } from "./DestinationForm";
 
@@ -42,14 +53,6 @@ export function PartnerDestinationActions({
   const [isEditOpen, setIsEditOpen] = useState(false);
 
   const handleDelete = async () => {
-    if (
-      !confirm(
-        `¿Estas seguro de eliminar el destino "${destination.name}"? Esta accion no se puede deshacer.`
-      )
-    ) {
-      return;
-    }
-
     setIsDeleting(true);
 
     try {
@@ -117,19 +120,36 @@ export function PartnerDestinationActions({
           </DialogContent>
         </Dialog>
 
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={handleDelete}
-          disabled={isDeleting}
-          className="h-9 w-9 rounded-full text-slate-400 hover:text-red-600 hover:bg-red-50"
-        >
-          {isDeleting ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Trash2 className="h-4 w-4" />
-          )}
-        </Button>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              disabled={isDeleting}
+              className="h-9 w-9 rounded-full text-slate-400 hover:text-red-600 hover:bg-red-50"
+            >
+              {isDeleting ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Trash2 className="h-4 w-4" />
+              )}
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent className="rounded-3xl border-none shadow-2xl p-8 max-w-md">
+            <AlertDialogHeader>
+              <AlertDialogTitle className="font-black text-2xl text-slate-900">¿Eliminar destino?</AlertDialogTitle>
+              <AlertDialogDescription className="font-medium text-slate-500 text-base">
+                ¿Estás seguro de eliminar el destino &quot;{destination.name}&quot;? Esta acción no se puede deshacer.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter className="mt-6 gap-3">
+              <AlertDialogCancel className="rounded-xl font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 border-none m-0">Cancelar</AlertDialogCancel>
+              <AlertDialogAction onClick={handleDelete} className="rounded-xl font-bold bg-red-600 hover:bg-red-700 text-white m-0">
+                Sí, eliminar
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </div>
     </>
   );
