@@ -61,14 +61,14 @@ export function ProfileImageSettingsCard({
   };
 
   return (
-    <Card className="overflow-hidden border-none shadow-xl bg-white">
+    <Card className="overflow-hidden border-none shadow-xl bg-white dark:bg-zinc-900 dark:border dark:border-zinc-800">
       <CardHeader>
-        <CardTitle className="text-2xl font-black text-slate-900">{title}</CardTitle>
-        <CardDescription className="font-medium text-slate-500">{description}</CardDescription>
+        <CardTitle className="text-2xl font-black text-slate-900 dark:text-white">{title}</CardTitle>
+        <CardDescription className="font-medium text-slate-500 dark:text-slate-400">{description}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col items-center gap-6 py-2 sm:py-4">
         <div className="relative">
-          <Avatar className="h-32 w-32 border-4 border-white shadow-xl ring-2 ring-slate-100">
+          <Avatar className="h-32 w-32 border-4 border-white dark:border-zinc-800 shadow-xl ring-2 ring-slate-100 dark:ring-zinc-800">
             <AvatarImage src={image || undefined} alt={name} />
             <AvatarFallback className={`${accentClassName} text-white text-3xl font-black`}>
               {name.charAt(0).toUpperCase()}
@@ -88,7 +88,7 @@ export function ProfileImageSettingsCard({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={uploading}
-            className="absolute bottom-0 right-0 rounded-full border border-slate-100 bg-white p-2.5 text-slate-600 shadow-lg transition-all hover:scale-105 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-70"
+            className="absolute bottom-0 right-0 rounded-full border border-slate-100 dark:border-zinc-700 bg-white dark:bg-zinc-800 p-2.5 text-slate-600 dark:text-slate-300 shadow-lg transition-all hover:scale-105 hover:text-blue-600 dark:hover:text-blue-400 disabled:cursor-not-allowed disabled:opacity-70"
           >
             <Camera className="h-4 w-4" />
           </button>
@@ -101,10 +101,10 @@ export function ProfileImageSettingsCard({
         </div>
 
         <div className="text-center space-y-2">
-          <p className="text-sm font-medium text-slate-600">
+          <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
             Sube una foto para identificar tu cuenta en la plataforma.
           </p>
-          <p className="text-xs text-slate-500">Formatos: JPG, PNG o WebP. Maximo 5MB.</p>
+          <p className="text-xs text-slate-500 dark:text-slate-500">Formatos: JPG, PNG o WebP. Maximo 5MB.</p>
         </div>
 
         <Button

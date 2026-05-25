@@ -16,8 +16,9 @@ import { BookingForm } from "./BookingForm";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
-export default async function DestinationDetailPage({ params }: { params: { id: string } }) {
-  const destinationId = parseInt(params.id);
+export default async function DestinationDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const destinationId = parseInt(id);
   const destination = await getDestinationById(destinationId);
   const user = await getUserSession();
 
