@@ -7,12 +7,15 @@ import {
   ShieldCheck,
   ArrowLeft,
   LayoutDashboard,
-  ImageIcon
+  ImageIcon,
+  Star
 } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { BookingForm } from "./BookingForm";
+import { ReviewForm } from "./ReviewForm";
+import { ReviewList } from "./ReviewList";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
@@ -72,6 +75,13 @@ export default async function DestinationDetailPage({ params }: { params: Promis
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tighter text-balance max-w-4xl">
                 {destination.name}
               </h1>
+              {destination.rating && destination.rating > 0 ? (
+                <div className="flex items-center gap-2 text-white/90">
+                  <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+                  <span className="font-bold text-lg">{destination.rating.toFixed(1)}</span>
+                  <span className="text-white/70">({destination.reviews.length} reseñas)</span>
+                </div>
+              ) : null}
             </div>
           </div>
         </div>
@@ -125,6 +135,16 @@ export default async function DestinationDetailPage({ params }: { params: Promis
                 title="Ubicación Exacta"
                 value={destination.location}
               />
+            </div>
+
+            <div className="h-px bg-slate-100 w-full"></div>
+
+            {/* Reseñas Section */}
+            <div>
+              <ReviewList reviews={destination.reviews} />
+              {user && !isOwner && (
+                <ReviewForm destinationId={destination.id} />
+              )}
             </div>
           </div>
 
