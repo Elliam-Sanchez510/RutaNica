@@ -40,6 +40,8 @@ interface Destination {
   price: string;
   image: string | null;
   categoryId: number;
+  latitude: number | null;
+  longitude: number | null;
 }
 
 export function PartnerDestinationActions({
@@ -113,6 +115,8 @@ export function PartnerDestinationActions({
                   price: destination.price,
                   categoryId: String(destination.categoryId),
                   image: destination.image || "",
+                  latitude: destination.latitude,
+                  longitude: destination.longitude,
                 }}
                 onSuccess={() => setIsEditOpen(false)}
               />

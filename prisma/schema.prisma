@@ -23,6 +23,7 @@ model User {
   reservations      Reservation[]
   ownedDestinations Destination[] @relation("UserOwnedDestinations")
   reviews           Review[]
+  routes            Route[]
 }
 
 model Role {
@@ -66,6 +67,8 @@ model Destination {
   price        String
   image        String?
   rating       Float?        @default(0)
+  latitude     Float?
+  longitude    Float?
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
   categoryId   Int
@@ -74,6 +77,7 @@ model Destination {
   owner        User          @relation("UserOwnedDestinations", fields: [ownerId], references: [id])
   reservations Reservation[]
   reviews      Review[]
+  routeStops   RouteStop[]
 }
 
 model Category {
@@ -110,4 +114,24 @@ model Review {
   user          User        @relation(fields: [userId], references: [id])
   destinationId Int
   destination   Destination @relation(fields: [destinationId], references: [id])
+}
+
+model Route {
+  id          Int         @id @default(autoincrement())
+  name        String
+  description String?     @db.Text
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  userId      Int
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stops       RouteStop[]
+}
+
+model RouteStop {
+  id            Int         @id @default(autoincrement())
+  order         Int
+  routeId       Int
+  route         Route       @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  destinationId Int
+  destination   Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
 }

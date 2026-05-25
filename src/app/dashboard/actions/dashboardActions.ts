@@ -107,13 +107,22 @@ export async function createDestination(data: {
     price: string;
     categoryId: number;
     image?: string;
+    latitude?: number;
+    longitude?: number;
 }) {
     const user = await getUserSession();
     if (!user) throw new Error("No autenticado");
 
     const newDestination = await prisma.destination.create({
         data: {
-            ...data,
+            name: data.name,
+            location: data.location,
+            description: data.description,
+            price: data.price,
+            categoryId: data.categoryId,
+            image: data.image,
+            latitude: data.latitude ?? null,
+            longitude: data.longitude ?? null,
             ownerId: user.id
         }
     });
@@ -135,6 +144,8 @@ export async function updateDestination(
         price: string;
         categoryId: number;
         image?: string;
+        latitude?: number;
+        longitude?: number;
     }
 ) {
     const user = await getUserSession();
@@ -148,7 +159,16 @@ export async function updateDestination(
 
     const updatedDestination = await prisma.destination.update({
         where: { id },
-        data
+        data: {
+            name: data.name,
+            location: data.location,
+            description: data.description,
+            price: data.price,
+            categoryId: data.categoryId,
+            image: data.image,
+            latitude: data.latitude ?? null,
+            longitude: data.longitude ?? null,
+        }
     });
 
     revalidatePath("/dashboard/mis-destinos");

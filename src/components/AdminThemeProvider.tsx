@@ -33,6 +33,14 @@ export function AdminThemeProvider({
     setTheme("dark");
   }, []);
 
+  useEffect(() => {
+    document.body.classList.toggle("admin-dark", theme === "dark");
+
+    return () => {
+      document.body.classList.remove("admin-dark");
+    };
+  }, [theme]);
+
   const toggleTheme = () => {
     setTheme((currentTheme) => {
       const nextTheme = currentTheme === "dark" ? "light" : "dark";

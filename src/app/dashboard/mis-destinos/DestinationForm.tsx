@@ -17,6 +17,12 @@ import { createDestination, updateDestination } from "../actions/dashboardAction
 import { toast } from "sonner";
 import { uploadImage } from "@/lib/supabase/storage";
 import { Loader2, Image as ImageIcon, Upload } from "lucide-react";
+import dynamic from "next/dynamic";
+
+const LocationPicker = dynamic(
+  () => import("@/components/LocationPicker"),
+  { ssr: false, loading: () => <div className="h-64 rounded-2xl bg-slate-100 animate-pulse flex items-center justify-center text-sm text-slate-400">Cargando mapa...</div> }
+);
 
 interface Category {
   id: number;
@@ -30,6 +36,8 @@ interface DestinationFormValues {
   price: string;
   categoryId: string;
   image: string;
+  latitude: number | null;
+  longitude: number | null;
 }
 
 export function DestinationForm({
@@ -51,7 +59,9 @@ export function DestinationForm({
     description: "",
     price: "",
     categoryId: "",
-    image: ""
+    image: "",
+    latitude: null,
+    longitude: null,
   };
   const [loading, setLoading] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
@@ -99,7 +109,9 @@ export function DestinationForm({
         description: formData.description,
         price: formData.price,
         categoryId: parseInt(formData.categoryId),
-        image: formData.image || undefined
+        image: formData.image || undefined,
+        latitude: formData.latitude || undefined,
+        longitude: formData.longitude || undefined,
       };
 
       if (destinationId) {
@@ -178,6 +190,12 @@ export function DestinationForm({
           className="rounded-xl border-slate-200"
         />
       </div>
+
+      <LocationPicker
+        latitude={formData.latitude}
+        longitude={formData.longitude}
+        onLocationChange={(lat, lng) => setFormData((prev) => ({ ...prev, latitude: lat, longitude: lng }))}
+      />
 
       <div className="space-y-2">
         <Label htmlFor="description">Descripción</Label>
