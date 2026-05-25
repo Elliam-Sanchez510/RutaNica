@@ -16,6 +16,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { BookingForm } from "./BookingForm";
 import { ReviewForm } from "./ReviewForm";
 import { ReviewList } from "./ReviewList";
+import { AddToRouteButton } from "./AddToRouteButton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
@@ -180,6 +181,15 @@ export default async function DestinationDetailPage({ params }: { params: Promis
                       </div>
                     </div>
                     <BookingForm destinationId={destination.id} />
+                    
+                    <div className="mt-6 flex flex-col gap-4">
+                        <div className="flex items-center gap-4 w-full">
+                            <div className="h-px bg-slate-100 flex-1"></div>
+                            <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">O también</span>
+                            <div className="h-px bg-slate-100 flex-1"></div>
+                        </div>
+                        <AddToRouteButton destinationId={destination.id} />
+                    </div>
                   </CardContent>
                 </Card>
               )}

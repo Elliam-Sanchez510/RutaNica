@@ -10,8 +10,6 @@ import {
   ShieldCheck,
   Search,
   Bell,
-  Globe,
-  ChevronRight,
   Menu,
   Tag,
 } from "lucide-react";
@@ -85,14 +83,6 @@ export function AdminShell({
           </div>
 
           <div className="p-4 border-t border-zinc-100 dark:border-zinc-800/50">
-            <Link
-              href="/"
-              className="group flex items-center gap-3 px-4 py-3 text-zinc-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all duration-300 text-sm font-semibold rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-950/20"
-            >
-              <Globe className="h-4 w-4 transition-transform group-hover:rotate-12" />
-              Sitio Público
-              <ChevronRight className="h-4 w-4 ml-auto opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0" />
-            </Link>
           </div>
         </aside>
 

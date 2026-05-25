@@ -197,3 +197,14 @@ body.user-theme-dark [data-slot="dialog-content"] {
 body.user-theme-dark [data-slot="dropdown-menu-separator"] {
   background-color: rgb(30 41 59) !important;
 }
+
+body.admin-dark [data-slot="dropdown-menu-content"],
+body.admin-dark [data-slot="dialog-content"] {
+  background-color: rgb(9 9 11) !important;
+  border-color: rgb(39 39 42) !important;
+  color: rgb(244 244 245) !important;
+}
+
+body.admin-dark [data-slot="dropdown-menu-separator"] {
+  background-color: rgb(39 39 42) !important;
+}
