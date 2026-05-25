@@ -15,6 +15,19 @@ export async function getDestinationById(id: number) {
                         email: true,
                         image: true
                     }
+                },
+                reviews: {
+                    include: {
+                        user: {
+                            select: {
+                                name: true,
+                                image: true
+                            }
+                        }
+                    },
+                    orderBy: {
+                        createdAt: 'desc'
+                    }
                 }
             }
         });
