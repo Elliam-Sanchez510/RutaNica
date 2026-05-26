@@ -60,11 +60,11 @@ export default async function Home() {
             </Link>
           </div>
 
-          <div className='grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3'>
+          <div className='grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 max-w-sm sm:max-w-none mx-auto'>
             {destinations.map((dest) => (
               <Link key={dest.id} href={`/destinos/${dest.id}`} className="group">
-                <div className='overflow-hidden rounded-[2.5rem] bg-white border border-slate-100 shadow-sm transition-all duration-500 hover:shadow-2xl hover:-translate-y-2'>
-                  <div className="relative h-72 w-full overflow-hidden">
+                <div className='overflow-hidden rounded-3xl bg-white border border-slate-100 shadow-sm transition-all duration-500 hover:shadow-2xl hover:-translate-y-2'>
+                  <div className="relative h-52 sm:h-56 w-full overflow-hidden">
                     {dest.image ? (
                       <Image
                         src={dest.image}
@@ -83,18 +83,18 @@ export default async function Home() {
                       </Badge>
                     </div>
                   </div>
-                  <div className='p-8'>
-                    <div className="flex items-center gap-1.5 text-blue-600 mb-3">
+                  <div className='p-6'>
+                    <div className="flex items-center gap-1.5 text-blue-600 mb-2">
                       <MapPin className="h-4 w-4" />
                       <span className="text-xs font-black uppercase tracking-widest">{dest.location}</span>
                     </div>
-                    <h3 className='text-2xl font-black text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1'>
+                    <h3 className='text-xl font-black text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1'>
                       {dest.name}
                     </h3>
-                    <p className='text-slate-500 mt-3 font-medium line-clamp-2 leading-relaxed'>
+                    <p className='text-sm text-slate-500 mt-2 font-medium line-clamp-2 leading-relaxed'>
                       {dest.description}
                     </p>
-                    <div className="mt-6 pt-6 border-t border-slate-50 flex items-center justify-between">
+                    <div className="mt-4 pt-4 border-t border-slate-50 flex items-center justify-between">
                       <span className="text-blue-600 font-black text-sm">Explorar</span>
                       <div className="h-8 w-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all">
                         <ArrowRight className="h-4 w-4" />
@@ -150,15 +150,15 @@ export default async function Home() {
 
 function RouteCard({ title, desc, icon }: { title: string; desc: string; icon: string }) {
   return (
-    <div className='group rounded-[2.5rem] bg-white p-10 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 border border-slate-100'>
-      <div className="text-4xl mb-6">{icon}</div>
-      <h3 className='text-2xl font-black text-slate-900 group-hover:text-blue-600 transition-colors'>
+    <div className='group rounded-3xl bg-white p-6 md:p-8 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 border border-slate-100'>
+      <div className="text-3xl mb-4">{icon}</div>
+      <h3 className='text-xl font-black text-slate-900 group-hover:text-blue-600 transition-colors'>
         {title}
       </h3>
-      <p className='text-slate-500 mt-4 font-medium leading-relaxed'>
+      <p className='text-sm text-slate-500 mt-2 font-medium leading-relaxed'>
         {desc}
       </p>
-      <Button variant="ghost" className="mt-8 p-0 h-auto font-black text-blue-600 hover:bg-transparent hover:text-blue-700">
+      <Button variant="ghost" className="mt-6 p-0 h-auto font-black text-blue-600 hover:bg-transparent hover:text-blue-700">
         Ver Itinerario <ArrowRight className="ml-2 h-4 w-4" />
       </Button>
     </div>

@@ -38,6 +38,10 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "nicaragua-travels.com",
+      },
+      {
+        protocol: "https",
         hostname: "**.supabase.co",
       },
     ],

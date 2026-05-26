@@ -34,7 +34,7 @@ export default function ExplorarPage() {
       <Navbar />
 
       {/* Hero Section */}
-      <div className="relative h-[400px] overflow-hidden">
+      <div className="relative h-[220px] sm:h-[280px] md:h-[340px] overflow-hidden">
         <Image
           src="/beautiful-nicaraguan-beach-sunset-with-palm-trees-.jpg"
           alt="Nicaragua"
@@ -44,10 +44,10 @@ export default function ExplorarPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-background" />
         <div className="relative mx-auto flex h-full max-w-7xl flex-col items-center justify-center px-4 text-center">
-          <h1 className="mb-4 font-sans text-5xl font-bold text-white md:text-6xl">
+          <h1 className="mb-2 font-sans text-3xl font-bold text-white sm:text-4xl md:text-5xl">
             Explora Nicaragua
           </h1>
-          <p className="mb-8 max-w-2xl text-lg text-white/90">
+          <p className="mb-6 max-w-2xl text-xs sm:text-sm md:text-base text-white/90">
             Descubre playas paradisíacas, volcanes activos, ciudades coloniales y la rica cultura nicaragüense
           </p>
 
@@ -116,7 +116,7 @@ export default function ExplorarPage() {
             </div>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 max-w-sm sm:max-w-none mx-auto">
             {filteredDestinations.map((destination) => (
               <div
                 key={destination.name}

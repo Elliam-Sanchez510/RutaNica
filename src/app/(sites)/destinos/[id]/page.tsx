@@ -51,7 +51,7 @@ export default async function DestinationDetailPage({ params }: { params: Promis
 
       {/* Hero Image Section */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-        <div className="relative h-[320px] sm:h-[420px] lg:h-[500px] w-full rounded-[2.5rem] sm:rounded-[3rem] overflow-hidden shadow-2xl group">
+        <div className="relative h-[220px] sm:h-[300px] md:h-[380px] w-full rounded-3xl sm:rounded-[2rem] overflow-hidden shadow-2xl group">
           {destination.image ? (
             <img
               src={destination.image}
@@ -67,19 +67,19 @@ export default async function DestinationDetailPage({ params }: { params: Promis
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
 
-          <div className="absolute bottom-8 left-6 right-6 sm:bottom-12 sm:left-12 sm:right-12">
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-2 text-white/80 font-bold text-sm bg-white/10 backdrop-blur-md w-fit px-4 py-1.5 rounded-full">
-                <MapPin className="h-4 w-4 text-emerald-400" />
+          <div className="absolute bottom-6 left-6 right-6 sm:bottom-8 sm:left-8 sm:right-8">
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-2 text-white/80 font-bold text-xs bg-white/10 backdrop-blur-md w-fit px-3 py-1 rounded-full">
+                <MapPin className="h-3.5 w-3.5 text-emerald-400" />
                 {destination.location}
               </div>
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tighter text-balance max-w-4xl">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tighter text-balance max-w-4xl">
                 {destination.name}
               </h1>
               {destination.rating && destination.rating > 0 ? (
-                <div className="flex items-center gap-2 text-white/90">
-                  <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-                  <span className="font-bold text-lg">{destination.rating.toFixed(1)}</span>
+                <div className="flex items-center gap-2 text-white/90 text-sm">
+                  <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                  <span className="font-bold">{destination.rating.toFixed(1)}</span>
                   <span className="text-white/70">({destination.reviews.length} reseñas)</span>
                 </div>
               ) : null}
@@ -103,20 +103,20 @@ export default async function DestinationDetailPage({ params }: { params: Promis
             <div className="h-px bg-slate-100 w-full"></div>
 
             {/* Owner Profile */}
-            <div className="flex items-center gap-6 p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100">
-              <Avatar className="h-20 w-20 border-4 border-white shadow-xl ring-1 ring-slate-100">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-6 p-6 sm:p-8 bg-slate-50 rounded-3xl border border-slate-100">
+              <Avatar className="h-20 w-20 border-4 border-white shadow-xl ring-1 ring-slate-100 flex-shrink-0">
                 <AvatarImage src={destination.owner.image || ""} />
                 <AvatarFallback className="bg-blue-600 text-white font-bold text-2xl">
                   {destination.owner.name.charAt(0)}
                 </AvatarFallback>
               </Avatar>
               <div>
-                <div className="flex items-center gap-2 mb-1">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
                   <h3 className="text-xl font-black text-slate-900">{destination.owner.name}</h3>
                   <Badge className="bg-blue-100 text-blue-700 border-none px-3 py-0.5 rounded-md text-[10px] font-black uppercase">Socio Verificado</Badge>
                 </div>
                 <p className="text-slate-500 font-medium">Anfitrión del destino y encargado de tu experiencia.</p>
-                <div className="flex gap-4 mt-3">
+                <div className="flex flex-wrap justify-center sm:justify-start gap-4 mt-3">
                   <span className="text-xs font-bold text-blue-600 bg-blue-100/50 px-3 py-1 rounded-full flex items-center gap-1.5">
                     <ShieldCheck className="h-3 w-3" /> Identidad Confirmada
                   </span>
