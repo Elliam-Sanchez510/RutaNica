@@ -17,6 +17,7 @@ interface CategoryFormProps {
     id: number;
     name: string;
     type: DestinationType;
+    adminOnly: boolean;
   };
   onSuccess?: () => void;
 }
@@ -26,6 +27,7 @@ export function CategoryForm({ initialData, onSuccess }: CategoryFormProps) {
   const [loading, setLoading] = useState(false);
   const [name, setName] = useState(initialData?.name || "");
   const [type, setType] = useState<DestinationType>(initialData?.type || "PLACE");
+  const [adminOnly, setAdminOnly] = useState(initialData?.adminOnly || false);
 
   const isEditing = !!initialData;
 
@@ -36,13 +38,14 @@ export function CategoryForm({ initialData, onSuccess }: CategoryFormProps) {
     setLoading(true);
     try {
       if (isEditing) {
-        await updateCategory(initialData.id, name, type);
+        await updateCategory(initialData.id, name, type, adminOnly);
         toast.success(t("updateSuccess"));
       } else {
-        await saveCategory(name, type);
+        await saveCategory(name, type, undefined, undefined, adminOnly);
         toast.success(t("createSuccess"));
         setName("");
         setType("PLACE");
+        setAdminOnly(false);
       }
       if (onSuccess) onSuccess();
     } catch (error: any) {
@@ -81,6 +84,21 @@ export function CategoryForm({ initialData, onSuccess }: CategoryFormProps) {
             <SelectItem value="EXPERIENCE">Experiencia (Tour, Surf...)</SelectItem>
           </SelectContent>
         </Select>
+      </div>
+
+      <div className="flex items-center justify-between rounded-xl border border-zinc-200 dark:border-zinc-800 p-4">
+        <div className="space-y-0.5">
+          <Label className="text-zinc-700 dark:text-zinc-300 font-bold">Solo Administradores</Label>
+          <p className="text-xs text-zinc-500">
+            Solo administradores pueden utilizar esta categoría
+          </p>
+        </div>
+        <input 
+          type="checkbox"
+          className="h-5 w-5 rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500"
+          checked={adminOnly} 
+          onChange={(e) => setAdminOnly(e.target.checked)} 
+        />
       </div>
 
       <div className="flex justify-end gap-3 pt-4">

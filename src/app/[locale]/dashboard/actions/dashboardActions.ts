@@ -92,7 +92,11 @@ export async function updateReservationStatus(id: number, status: string) {
  * Obtiene todas las categorías disponibles
  */
 export async function getCategories() {
+    const user = await getUserSession();
+    const isAdmin = user?.role.toLowerCase() === "admin";
+    
     return await prisma.category.findMany({
+        where: isAdmin ? undefined : { adminOnly: false },
         orderBy: { name: "asc" }
     });
 }
@@ -113,6 +117,15 @@ export async function createDestination(data: {
     const user = await getUserSession();
     if (!user) throw new Error("No autenticado");
 
+    const category = await prisma.category.findUnique({ where: { id: data.categoryId } });
+    if (!category) throw new Error("Categoría no encontrada");
+
+    const isAdmin = user.role.toLowerCase() === "admin";
+    
+    if (category.adminOnly && !isAdmin) {
+        throw new Error("Autorización denegada: Sólo los administradores pueden utilizar esta categoría.");
+    }
+
     const newDestination = await prisma.destination.create({
         data: {
             name: data.name,
@@ -123,7 +136,7 @@ export async function createDestination(data: {
             image: data.image,
             latitude: data.latitude ?? null,
             longitude: data.longitude ?? null,
-            ownerId: user.id
+            ownerId: isAdmin ? null : user.id
         }
     });
 
@@ -151,11 +164,22 @@ export async function updateDestination(
     const user = await getUserSession();
     if (!user) throw new Error("No autenticado");
 
+    const isAdmin = user.role.toLowerCase() === "admin";
+
     const destination = await prisma.destination.findFirst({
-        where: { id, ownerId: user.id }
+        where: isAdmin ? { id } : { id, ownerId: user.id }
     });
 
     if (!destination) throw new Error("Destino no encontrado o no autorizado");
+
+    if (data.categoryId !== destination.categoryId) {
+        const category = await prisma.category.findUnique({ where: { id: data.categoryId } });
+        if (!category) throw new Error("Categoría no encontrada");
+
+        if (category.adminOnly && !isAdmin) {
+            throw new Error("Autorización denegada: Sólo los administradores pueden utilizar esta categoría.");
+        }
+    }
 
     const updatedDestination = await prisma.destination.update({
         where: { id },

@@ -69,6 +69,7 @@ export default async function AdminCategoriasPage() {
                 <TableHeader>
                   <TableRow className="hover:bg-transparent border-zinc-100 dark:border-zinc-800">
                     <TableHead className="px-6 py-4 font-bold text-zinc-400">{t("headerName")}</TableHead>
+                    <TableHead className="px-6 py-4 font-bold text-zinc-400 text-center">Solo Admins</TableHead>
                     <TableHead className="px-6 py-4 font-bold text-zinc-400 text-center">{t("headerDestinations")}</TableHead>
                     <TableHead className="px-6 py-4 font-bold text-zinc-400 text-right">{t("headerActions")}</TableHead>
                   </TableRow>
@@ -90,12 +91,17 @@ export default async function AdminCategoriasPage() {
                         </div>
                       </TableCell>
                       <TableCell className="px-6 py-4 text-center">
+                        <Badge variant={cat.adminOnly ? "default" : "secondary"} className={cat.adminOnly ? "bg-red-100 text-red-700 hover:bg-red-100 border-none font-bold px-3" : "bg-zinc-100 dark:bg-zinc-800 text-zinc-500 font-bold px-3"}>
+                          {cat.adminOnly ? "Sí" : "No"}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="px-6 py-4 text-center">
                         <Badge variant="secondary" className="bg-zinc-100 dark:bg-zinc-800 text-zinc-500 font-bold px-3">
                           {cat._count.destinations}
                         </Badge>
                       </TableCell>
                       <TableCell className="px-6 py-4 text-right">
-                        <CategoryActions category={{ id: cat.id, name: cat.name, type: cat.type }} />
+                        <CategoryActions category={{ id: cat.id, name: cat.name, type: cat.type, adminOnly: cat.adminOnly }} />
                       </TableCell>
                     </TableRow>
                   ))}

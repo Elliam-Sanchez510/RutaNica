@@ -25,6 +25,7 @@ interface CategoryActionsProps {
     id: number;
     name: string;
     type: any;
+    adminOnly: boolean;
   };
 }
 
@@ -68,7 +69,12 @@ export function CategoryActions({ category }: CategoryActionsProps) {
             </DialogDescription>
           </DialogHeader>
           <CategoryForm 
-            initialData={category} 
+            initialData={{ 
+              id: category.id, 
+              name: category.name, 
+              type: category.type,
+              adminOnly: category.adminOnly 
+            }} 
             onSuccess={() => setIsEditDialogOpen(false)} 
           />
         </DialogContent>

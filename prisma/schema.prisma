@@ -93,6 +93,7 @@ model Category {
   color        String?
   icon         String?
   type         DestinationType @default(PLACE)
+  adminOnly    Boolean         @default(false)
   destinations Destination[]
 }
 
