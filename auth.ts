@@ -16,7 +16,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 email: { label: "Correo", type: "text" },
                 password: { label: "Contraseña", type: "password" },
             },
-            async authorize(credentials, req) {
+            async authorize(credentials) {
                 if (!credentials?.email || !credentials?.password)
                     throw new Error("Credenciales incompletas.");
 
