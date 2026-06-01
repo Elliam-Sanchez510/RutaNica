@@ -3,11 +3,14 @@
 import prisma from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
-export async function saveCategory(name: string, color?: string, icon?: string) {
+import { DestinationType } from "@prisma/client";
+
+export async function saveCategory(name: string, type: DestinationType, color?: string, icon?: string) {
     if (!name) throw new Error("El nombre es obligatorio");
+    if (!type) throw new Error("El tipo es obligatorio");
     
     await prisma.category.create({
-        data: { name, color, icon }
+        data: { name, type, color, icon }
     });
     
     revalidatePath("/admin/categorias");

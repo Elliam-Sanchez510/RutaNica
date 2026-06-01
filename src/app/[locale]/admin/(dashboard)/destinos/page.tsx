@@ -70,9 +70,9 @@ export default async function AdminDestinosPage() {
                   <TableCell className="px-6 py-4">
                     <div className="flex flex-col">
                       <span className="font-bold text-sm flex items-center gap-1">
-                        <User className="h-3 w-3 text-zinc-400" /> {dest.owner.name}
+                        <User className="h-3 w-3 text-zinc-400" /> {dest.owner?.name || "Sin propietario"}
                       </span>
-                      <span className="text-[10px] text-zinc-500 font-medium">{dest.owner.email}</span>
+                      <span className="text-[10px] text-zinc-500 font-medium">{dest.owner?.email || ""}</span>
                     </div>
                   </TableCell>
                   <TableCell className="px-6 py-4 text-right">

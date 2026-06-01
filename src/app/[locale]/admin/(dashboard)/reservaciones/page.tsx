@@ -59,7 +59,7 @@ export default async function AdminReservacionesPage() {
                       <span className="font-bold text-sm flex items-center gap-1.5">
                         <MapPin className="h-3.5 w-3.5 text-blue-500" /> {res.destination.name}
                       </span>
-                      <span className="text-[10px] text-zinc-500 font-medium italic">{t("partner", { name: res.destination.owner.name })}</span>
+                      <span className="text-[10px] text-zinc-500 font-medium italic">{t("partner", { name: res.destination.owner?.name || "Sin propietario" })}</span>
                     </div>
                   </TableCell>
                   <TableCell className="px-6 py-4">

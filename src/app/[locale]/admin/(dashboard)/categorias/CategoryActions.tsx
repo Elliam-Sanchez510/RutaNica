@@ -24,6 +24,7 @@ interface CategoryActionsProps {
   category: {
     id: number;
     name: string;
+    type: any;
   };
 }
 

@@ -81,7 +81,12 @@ export default async function AdminCategoriasPage() {
                           <div className="h-8 w-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                             <Tag className="h-4 w-4" />
                           </div>
-                          <span className="font-bold text-zinc-900 dark:text-zinc-100">{cat.name}</span>
+                          <div className="flex flex-col">
+                            <span className="font-bold text-zinc-900 dark:text-zinc-100">{cat.name}</span>
+                            <span className="text-[10px] text-zinc-500 font-medium">
+                              {cat.type === 'PLACE' ? 'Lugar Turístico' : cat.type === 'BUSINESS' ? 'Negocio' : 'Experiencia'}
+                            </span>
+                          </div>
                         </div>
                       </TableCell>
                       <TableCell className="px-6 py-4 text-center">
@@ -90,7 +95,7 @@ export default async function AdminCategoriasPage() {
                         </Badge>
                       </TableCell>
                       <TableCell className="px-6 py-4 text-right">
-                        <CategoryActions category={{ id: cat.id, name: cat.name }} />
+                        <CategoryActions category={{ id: cat.id, name: cat.name, type: cat.type }} />
                       </TableCell>
                     </TableRow>
                   ))}

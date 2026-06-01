@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { uploadImage } from "@/lib/supabase/storage";
 import { Loader2, Image as ImageIcon, Upload } from "lucide-react";
 import dynamic from "next/dynamic";
+import { useTranslations } from "next-intl";
 
 const LocationPicker = dynamic(
   () => import("@/components/LocationPicker"),

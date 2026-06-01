@@ -70,7 +70,6 @@ model Destination {
   name         String
   location     String
   description  String          @db.Text
-  type         DestinationType @default(PLACE)
   price        String?
   image        String?
   rating       Float?          @default(0)
@@ -89,10 +88,11 @@ model Destination {
 }
 
 model Category {
-  id           Int           @id @default(autoincrement())
-  name         String        @unique
+  id           Int             @id @default(autoincrement())
+  name         String          @unique
   color        String?
   icon         String?
+  type         DestinationType @default(PLACE)
   destinations Destination[]
 }
 
