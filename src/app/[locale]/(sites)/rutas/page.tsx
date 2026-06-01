@@ -29,7 +29,7 @@ import { deleteRoute } from "../actions/deleteRoute";
 
 // Import map component dynamically to avoid SSR issues
 const MapComponent = dynamic(
-  () => import("@/app/(sites)/rutas/components/map-components"),
+  () => import("./components/map-components"),
   {
     ssr: false,
     loading: () => (
@@ -413,11 +413,10 @@ export default function RutasPage() {
             <div className="flex gap-2">
               <Button
                 variant="outline"
-                className={`flex-1 h-10 rounded-xl text-xs font-bold gap-2 transition-all ${
-                  userLocation
+                className={`flex-1 h-10 rounded-xl text-xs font-bold gap-2 transition-all ${userLocation
                     ? "border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100"
                     : "border-slate-200 text-slate-600 hover:border-[#00bfbf] hover:text-[#00bfbf]"
-                }`}
+                  }`}
                 onClick={userLocation ? handleClearLocation : handleLocateUser}
                 disabled={locatingUser}
               >
@@ -429,8 +428,8 @@ export default function RutasPage() {
                 {userLocation
                   ? "📍 Ubicación activa"
                   : locatingUser
-                  ? "Localizando..."
-                  : "Mi ubicación"}
+                    ? "Localizando..."
+                    : "Mi ubicación"}
               </Button>
 
               {userLocation && (
@@ -480,11 +479,10 @@ export default function RutasPage() {
                   <div
                     key={route.id}
                     onClick={() => setSelectedRoute(route)}
-                    className={`cursor-pointer rounded-2xl border-2 p-4 transition-all hover:shadow-md group ${
-                      isSelected
+                    className={`cursor-pointer rounded-2xl border-2 p-4 transition-all hover:shadow-md group ${isSelected
                         ? "border-[#00bfbf] bg-[#f0fefe] shadow-sm"
                         : "border-slate-100 bg-white hover:border-slate-200"
-                    }`}
+                      }`}
                   >
                     <div className="flex items-start justify-between mb-2">
                       <div className="flex items-start gap-3 min-w-0 flex-1">
@@ -509,11 +507,10 @@ export default function RutasPage() {
                           className="rounded-full p-1.5 hover:bg-slate-100 transition-colors"
                         >
                           <Heart
-                            className={`h-4 w-4 ${
-                              favorites.includes(route.id)
+                            className={`h-4 w-4 ${favorites.includes(route.id)
                                 ? "fill-red-500 text-red-500"
                                 : "text-slate-300"
-                            }`}
+                              }`}
                           />
                         </button>
                         <button
