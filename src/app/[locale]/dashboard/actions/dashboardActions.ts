@@ -217,12 +217,14 @@ export async function deleteDestination(id: number) {
     if (!destination) throw new Error("Destino no encontrado o no autorizado");
 
     try {
-        await prisma.destination.delete({
-            where: { id }
-        });
+        await prisma.$transaction([
+            prisma.review.deleteMany({ where: { destinationId: id } }),
+            prisma.reservation.deleteMany({ where: { destinationId: id } }),
+            prisma.destination.delete({ where: { id } })
+        ]);
     } catch (error: any) {
         if (error?.code === "P2003") {
-            throw new Error("No puedes eliminar este destino porque tiene reservaciones asociadas.");
+            throw new Error("No puedes eliminar este destino porque tiene registros asociados que no se pudieron eliminar automáticamente.");
         }
 
         throw error;
