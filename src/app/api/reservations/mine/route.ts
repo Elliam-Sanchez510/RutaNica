@@ -1,4 +1,4 @@
-import { getMyReservations } from "@/app/[locale]/(sites)/actions/getMyReservations";
+import { getMyReservations } from "@/app/[locale]/(sites)/actions/mis-reservaciones/getMyReservations";
 import { NextResponse } from "next/server";
 
 export async function GET() {

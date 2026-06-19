@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { deleteReservation } from "@/app/actions/deleteReservation";
+
 
 import { Calendar, Users, MapPin, Trash2, } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +14,7 @@ import {
     DialogFooter,
     DialogClose,
 } from "@/components/ui/dialog";
-import { getMyReservations } from "../(sites)/actions/getMyReservations";
+import { getMyReservations } from "../(sites)/actions/mis-reservaciones/getMyReservations";
 import { EditReservationModal } from "../(sites)/explorar/EditReservationModal";
 
 
@@ -42,7 +42,7 @@ export default function ReservacionesPage() {
     const handleDelete = async (id: number) => {
         setDeletingId(id);
         try {
-            await deleteReservation(id);
+            // await deleteReservation(id);
             setReservations(reservations.filter((res) => res.id !== id));
             setOpenDeleteModalId(null);
         } catch (err: any) {

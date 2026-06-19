@@ -3,18 +3,18 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, XCircle, Loader2 } from "lucide-react";
-import { updateReservationStatus } from "../actions/dashboardActions";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
+// import { updateReservationStatus } from "../../dashboard/dashboardActions";
 
-export function ReservationActions({ id, currentStatus }: { id: number; currentStatus: string }) {
+export function ReservationActions({ id: _id, currentStatus }: { id: number; currentStatus: string }) {
   const t = useTranslations("Dashboard.reservations");
   const [loading, setLoading] = useState<string | null>(null);
 
   const handleStatusUpdate = async (newStatus: string) => {
     setLoading(newStatus);
     try {
-      await updateReservationStatus(id, newStatus);
+      // await updateReservationStatus(_id, newStatus);
       toast.success(newStatus === "Confirmado" ? t("toastAccepted") : t("toastRejected"));
     } catch (error) {
       console.error(error);

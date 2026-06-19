@@ -24,7 +24,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { getUserSession, logoutUser } from "@/lib/session";
 import { redirect } from "next/navigation";
-import { getCategories } from "./actions/dashboardActions";
+import { getCategories } from "./dashboardActions";
 import { AddDestinationDialog } from "./mis-destinos/AddDestinationDialog";
 import { getTranslations } from "next-intl/server";
 

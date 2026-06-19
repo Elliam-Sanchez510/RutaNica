@@ -4,9 +4,9 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Map, Plus } from "lucide-react";
-import { getUserRoutes } from "../../actions/getUserRoutes";
-import { createRoute } from "../../actions/createRoute";
-import { addDestinationToRoute } from "../../actions/addDestinationToRoute";
+import { getUserRoutes } from "../../actions/rutas/getUserRoutes";
+import { createRoute } from "../../actions/rutas/createRoute";
+import { addDestinationToRoute } from "../../actions/destinos/addDestinationToRoute";
 import { Input } from "@/components/ui/input";
 
 interface Route {

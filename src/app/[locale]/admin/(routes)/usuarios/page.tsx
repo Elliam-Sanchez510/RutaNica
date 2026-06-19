@@ -1,4 +1,4 @@
-import { getAllUsers } from "../../actions/usuarios/getUser";
+import { getAllUsers } from "../../actions/usuarios/getAllUser";
 import {
   Table,
   TableBody,

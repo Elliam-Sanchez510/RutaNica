@@ -14,7 +14,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, Calendar, Mail, User, CheckCircle2, Phone } from "lucide-react";
-import { reserveDestination } from "@/app/actions/saveReservation";
+import { createReservation } from "../actions/reservasiones/saveReservation";
+
 
 interface ReservationModalProps {
     destinationName: string;
@@ -50,15 +51,12 @@ export function ReservationModal({ destinationName }: ReservationModalProps) {
 
         setLoading(true);
         try {
-            await reserveDestination(
-                destinationName,
+            await createReservation({
+                destinationId: Number(destinationName),
+                startDate: new Date(startDate),
                 guests,
-                startDate,
-                startDate, // using the same date as endDate for a one-day reservation
-                fullName,
-                email,
-                phone
-            );
+                phone,
+            });
             setSuccess(true);
         } catch (err) {
             console.error(err);

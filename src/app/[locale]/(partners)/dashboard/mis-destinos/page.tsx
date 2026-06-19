@@ -1,4 +1,3 @@
-import { getMyDestinations, getCategories } from "../actions/dashboardActions";
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Search, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { AddDestinationDialog } from "./AddDestinationDialog";
 import { PartnerDestinationActions } from "./PartnerDestinationActions";
 import { getTranslations } from "next-intl/server";
+import { getCategories, getMyDestinations } from "../dashboardActions";
 
 export default async function MisDestinosPage() {
   const t = await getTranslations("Dashboard.destinations");

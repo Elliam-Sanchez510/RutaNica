@@ -1,4 +1,3 @@
-import { getReceivedReservations } from "../actions/dashboardActions";
 import {
   Card,
   CardContent,
@@ -21,6 +20,8 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { getTranslations } from "next-intl/server";
+import { getReceivedReservations } from "../../(partners)/dashboard/dashboardActions";
+
 
 export default async function MisReservasPage() {
   const t = await getTranslations("Dashboard.reservations");

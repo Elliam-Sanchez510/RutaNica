@@ -1,4 +1,4 @@
-import { getDestinationById } from "../../actions/getDestinationById";
+import { getDestinationById } from "../../actions/destinos/getDestinationById";
 import { getUserSession } from "@/lib/session";
 import { notFound } from "next/navigation";
 import {
@@ -105,14 +105,14 @@ export default async function DestinationDetailPage({ params }: { params: Promis
             {/* Owner Profile */}
             <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-6 p-6 sm:p-8 bg-slate-50 rounded-3xl border border-slate-100">
               <Avatar className="h-20 w-20 border-4 border-white shadow-xl ring-1 ring-slate-100 flex-shrink-0">
-                <AvatarImage src={destination.owner.image || ""} />
+                <AvatarImage src={destination.owner?.image ?? ""} />
                 <AvatarFallback className="bg-blue-600 text-white font-bold text-2xl">
-                  {destination.owner.name.charAt(0)}
+                  {destination.owner?.name ? destination.owner.name.charAt(0) : "?"}
                 </AvatarFallback>
               </Avatar>
               <div>
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
-                  <h3 className="text-xl font-black text-slate-900">{destination.owner.name}</h3>
+                  <h3 className="text-xl font-black text-slate-900">{destination.owner?.name ?? "Anfitrión"}</h3>
                   <Badge className="bg-blue-100 text-blue-700 border-none px-3 py-0.5 rounded-md text-[10px] font-black uppercase">Socio Verificado</Badge>
                 </div>
                 <p className="text-slate-500 font-medium">Anfitrión del destino y encargado de tu experiencia.</p>

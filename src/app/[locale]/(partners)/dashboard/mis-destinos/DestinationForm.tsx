@@ -13,7 +13,7 @@ import {
   SelectValue
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { createDestination, updateDestination } from "../actions/dashboardActions";
+import { createDestination, updateDestination } from "../dashboardActions";
 import { toast } from "sonner";
 import { uploadImage } from "@/lib/supabase/storage";
 import { Loader2, Image as ImageIcon, Upload } from "lucide-react";

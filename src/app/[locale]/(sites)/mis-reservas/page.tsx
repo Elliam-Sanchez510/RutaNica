@@ -1,4 +1,4 @@
-import { getMyReservations } from "../actions/getMyReservations";
+import { getMyReservations } from "../actions/mis-reservaciones/getMyReservations";
 import { 
   Card, 
   CardContent 

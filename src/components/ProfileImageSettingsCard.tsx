@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { updateAdminProfileImage, updateUserProfileImage } from "@/app/actions/updateProfileImage";
+import { updateAdminProfileImage, updateUserProfileImage } from "@/app/[locale]/admin/actions/updateProfileImage";
 import { uploadImage } from "@/lib/supabase/storage";
 
 export function ProfileImageSettingsCard({

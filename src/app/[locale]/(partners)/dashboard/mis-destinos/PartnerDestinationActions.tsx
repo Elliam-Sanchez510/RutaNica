@@ -24,7 +24,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { deleteDestination } from "../actions/dashboardActions";
+import { deleteDestination } from "../dashboardActions";
 import { DestinationForm } from "./DestinationForm";
 import { useTranslations } from "next-intl";
 
@@ -38,7 +38,7 @@ interface Destination {
   name: string;
   location: string;
   description: string;
-  price: string;
+  price: string | null;
   image: string | null;
   categoryId: number;
   latitude: number | null;
@@ -114,7 +114,7 @@ export function PartnerDestinationActions({
                   name: destination.name,
                   location: destination.location,
                   description: destination.description,
-                  price: destination.price,
+                  price: destination.price ?? "",
                   categoryId: String(destination.categoryId),
                   image: destination.image || "",
                   latitude: destination.latitude,

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { registerUser } from "@/app/actions/registerUser";
+import { registerUser } from "@/app/[locale]/(sites)/actions/user/registerUser";
 
 export default function RegistroPage() {
   const [message, setMessage] = useState("");

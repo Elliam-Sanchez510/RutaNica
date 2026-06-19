@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { createReview } from "../../actions/createReview";
+import { createReview } from "../../actions/reseñas/createReview";
 
 export function ReviewForm({ destinationId }: { destinationId: number }) {
     const [rating, setRating] = useState<number>(0);

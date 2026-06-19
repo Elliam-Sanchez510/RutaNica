@@ -22,10 +22,10 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import dynamic from "next/dynamic";
 import { Navbar } from "../navbar/nabvar";
-import { getUserRoutes } from "../actions/getUserRoutes";
+import { getUserRoutes } from "../actions/rutas/getUserRoutes";
 
-import { searchDestinations } from "../actions/searchDestinations";
-import { deleteRoute } from "../actions/deleteRoute";
+import { searchDestinations } from "../actions/destinos/searchDestinations";
+import { deleteRoute } from "../actions/rutas/deleteRoute";
 
 // Import map component dynamically to avoid SSR issues
 const MapComponent = dynamic(

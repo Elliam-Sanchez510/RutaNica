@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { editReservation } from "@/app/actions/editReservation"; // Server Action
+import { editReservation } from "../actions/reservasiones/editReservation";
 
 interface EditReservationModalProps {
     reservation: any;

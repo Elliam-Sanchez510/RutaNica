@@ -1,4 +1,4 @@
-import { getFeaturedDestinations } from "./actions/getFeaturedDestinations";
+import { getFeaturedDestinations } from "./actions/destinos/getFeaturedDestinations";
 import { MapPin, ArrowRight, ImageIcon } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";

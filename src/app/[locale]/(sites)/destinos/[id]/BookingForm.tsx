@@ -11,7 +11,7 @@ import {
   Loader2, 
   CheckCircle2 
 } from "lucide-react";
-import { createReservation } from "../../actions/createReservation";
+import { createReservation } from "../../actions/reservasiones/saveReservation";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 

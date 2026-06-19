@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
-import "leaflet/dist/leaflet.css";
 import { MapPin, Search, Loader2 } from "lucide-react";
-import { geocodeLocation } from "@/app/actions/geocodeLocation";
+import { geocodeLocation } from "@/app/[locale]/admin/actions/geocodeLocation";
 
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -111,9 +110,8 @@ export default function LocationPicker({ latitude, longitude, onLocationChange }
     setSearchQuery("");
   };
 
-  const currentLocation = `${
-    hasCoords ? `${latitude!.toFixed(4)}, ${longitude!.toFixed(4)}` : "No seleccionada"
-  }`;
+  const currentLocation = `${hasCoords ? `${latitude!.toFixed(4)}, ${longitude!.toFixed(4)}` : "No seleccionada"
+    }`;
 
   return (
     <div className="space-y-3">

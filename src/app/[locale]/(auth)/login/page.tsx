@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
-import { loginUser } from "@/app/actions/loginUser";
+import { loginUser } from "@/app/[locale]/(sites)/actions/user/loginUser";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Compass, Loader2 } from "lucide-react";
