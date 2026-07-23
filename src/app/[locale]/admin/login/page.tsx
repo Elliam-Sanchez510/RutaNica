@@ -39,7 +39,7 @@ export default function AdminLoginPage() {
     }, [state, router]);
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-zinc-950 p-4 selection:bg-emerald-500 selection:text-white">
+        <div className="flex h-dvh items-center justify-center overflow-hidden bg-zinc-950 p-4 selection:bg-emerald-500 selection:text-white">
             <div className="w-full max-w-md animate-in fade-in zoom-in duration-500">
                 <div className="flex justify-center mb-8">
                     <div className="h-16 w-16 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-2xl flex items-center justify-center text-white shadow-2xl shadow-emerald-600/40 rotate-3 transition-transform hover:rotate-0">
