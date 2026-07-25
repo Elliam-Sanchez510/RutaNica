@@ -10,7 +10,9 @@ export function Footer() {
 
     const isExcluded =
         pathname?.startsWith("/admin") ||
-        pathname?.startsWith("/dashboard");
+        pathname?.startsWith("/dashboard") ||
+        pathname?.startsWith("/login") ||
+        pathname?.startsWith("/registro");
 
     if (isExcluded) return null;
 
