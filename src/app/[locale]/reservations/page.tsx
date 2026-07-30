@@ -14,7 +14,7 @@ import {
     DialogFooter,
     DialogClose,
 } from "@/components/ui/dialog";
-import { getMyReservations } from "../(sites)/actions/mis-reservaciones/getMyReservations";
+import { getMyReservations } from "@/actions/mis-reservaciones/getMyReservations";
 import { EditReservationModal } from "../(sites)/explorar/EditReservationModal";
 
 
