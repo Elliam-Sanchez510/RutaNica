@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/routing";
-import { MapPin, Facebook, Instagram, Twitter } from "lucide-react";
+import { MapPin, Facebook, Instagram, Youtube } from "lucide-react";
 
 export function Footer() {
     const pathname = usePathname();
@@ -36,14 +36,19 @@ export function Footer() {
                             {t("description")}
                         </p>
                         <div className="flex gap-4">
-                            <a href="#" className="h-10 w-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors">
-                                <Twitter className="h-5 w-5" />
-                            </a>
-                            <a href="#" className="h-10 w-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors">
+                            <a href="https://www.facebook.com/share/1D7zFpeEtN/" target="_blank" rel="noopener noreferrer" className="h-10 w-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors">
                                 <Facebook className="h-5 w-5" />
                             </a>
                             <a href="#" className="h-10 w-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors">
                                 <Instagram className="h-5 w-5" />
+                            </a>
+                            <a href="#" className="h-10 w-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.24-2.61.94-5.22 3.02-6.73 1.35-.97 3.04-1.44 4.69-1.33v4.06c-1.3-.08-2.6.45-3.36 1.48-.52.69-.73 1.58-.56 2.44.17 1.05.88 1.98 1.83 2.41 1.02.45 2.22.37 3.14-.23.63-.42 1.1-1.07 1.25-1.8.07-.37.06-.75.06-1.12.01-6.19.01-12.38.01-18.57h4.09z" />
+                                </svg>
+                            </a>
+                            <a href="#" className="h-10 w-10 bg-slate-900 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors">
+                                <Youtube className="h-5 w-5" />
                             </a>
                         </div>
                     </div>
