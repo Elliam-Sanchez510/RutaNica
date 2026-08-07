@@ -12,10 +12,22 @@
   },
   "Footer": {
     "rights": "Todos los derechos reservados.",
-    "home": "Inicio",
-    "explore": "Explorar",
+    "description": "Explora lugares increíbles, planifica rutas turísticas y vive experiencias inolvidables en Nicaragua.",
+    "company": "EMPRESA",
+    "about": "Sobre Nosotros",
+    "team": "Nuestro Equipo",
+    "blog": "Blog",
+    "contact": "Contacto",
+    "services": "EXPLORAR",
+    "destinations": "Destinos",
+    "activities": "Actividades",
+    "accommodations": "Alojamientos",
     "routes": "Rutas",
-    "contact": "Contacto"
+    "support": "SOPORTE",
+    "helpCenter": "Centro de Ayuda",
+    "faq": "Preguntas Frecuentes",
+    "terms": "Términos y Condiciones",
+    "privacy": "Políticas de Privacidad"
   },
   "Home": {
     "badge": "Explora Nicaragua Tuanis",

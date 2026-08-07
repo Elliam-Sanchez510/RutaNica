@@ -12,10 +12,22 @@
   },
   "Footer": {
     "rights": "All rights reserved.",
-    "home": "Home",
-    "explore": "Explore",
+    "description": "Explore incredible places, plan tourist routes, and live unforgettable experiences in Nicaragua.",
+    "company": "COMPANY",
+    "about": "About Us",
+    "team": "Our Team",
+    "blog": "Blog",
+    "contact": "Contact",
+    "services": "EXPLORE",
+    "destinations": "Destinations",
+    "activities": "Activities",
+    "accommodations": "Accommodations",
     "routes": "Routes",
-    "contact": "Contact"
+    "support": "SUPPORT",
+    "helpCenter": "Help Center",
+    "faq": "FAQ",
+    "terms": "Terms & Conditions",
+    "privacy": "Privacy Policies"
   },
   "Home": {
     "badge": "Explore Amazing Nicaragua",
