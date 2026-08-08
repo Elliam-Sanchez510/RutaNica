@@ -16,7 +16,7 @@
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-label": "^2.1.8",
-    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-slot": "1.2.5",
     "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.105.4",
     "bcryptjs": "^3.0.2",
@@ -54,5 +54,8 @@
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": "eslint --fix"
+  },
+  "overrides": {
+    "@radix-ui/react-slot": "1.2.5"
   }
 }

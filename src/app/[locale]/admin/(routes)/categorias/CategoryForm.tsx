@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,18 +24,15 @@ interface CategoryFormProps {
 
 export function CategoryForm({ initialData, onSuccess }: CategoryFormProps) {
   const t = useTranslations("Admin.categories");
-  const [loading, setLoading] = useState(false);
-  const [name, setName] = useState(initialData?.name || "");
-  const [type, setType] = useState<DestinationType>(initialData?.type || "PLACE");
-  const [adminOnly, setAdminOnly] = useState(initialData?.adminOnly || false);
-
   const isEditing = !!initialData;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const [, formAction, isPending] = useActionState(async (prevState: any, formData: FormData) => {
+    const name = formData.get("name") as string;
+    const type = formData.get("type") as DestinationType;
+    const adminOnly = formData.get("adminOnly") === "on";
+
     if (!name.trim()) return;
-    
-    setLoading(true);
+
     try {
       if (isEditing) {
         await updateCategory(initialData.id, name, type, adminOnly);
@@ -43,42 +40,37 @@ export function CategoryForm({ initialData, onSuccess }: CategoryFormProps) {
       } else {
         await saveCategory(name, type, undefined, undefined, adminOnly);
         toast.success(t("createSuccess"));
-        setName("");
-        setType("PLACE");
-        setAdminOnly(false);
       }
       if (onSuccess) onSuccess();
     } catch (error: any) {
       console.error(error);
       toast.error(error.message || t("processError"));
-    } finally {
-      setLoading(false);
     }
-  };
+  }, null);
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 pt-4">
+    <form action={formAction} className="space-y-6 pt-4">
       <div className="space-y-2">
-        <Label htmlFor="name" className="text-zinc-700 dark:text-zinc-300 font-bold">
+        <Label htmlFor="name" className="text-slate-700 dark:text-slate-300 font-bold">
           {t("formName")}
         </Label>
         <Input 
           id="name" 
+          name="name"
           placeholder={t("formPlaceholder")}
           required 
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className="rounded-xl border-zinc-200 dark:border-zinc-800 h-12 focus:ring-emerald-500 font-medium"
+          defaultValue={initialData?.name || ""}
+          className="rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 h-12 focus:ring-blue-500 font-medium"
         />
       </div>
 
       <div className="space-y-2">
-        <Label className="text-zinc-700 dark:text-zinc-300 font-bold">Tipo</Label>
-        <Select value={type} onValueChange={(val: DestinationType) => setType(val)}>
-          <SelectTrigger className="rounded-xl border-zinc-200 dark:border-zinc-800 h-12 focus:ring-emerald-500 font-medium">
+        <Label className="text-slate-700 dark:text-slate-300 font-bold">Tipo</Label>
+        <Select name="type" defaultValue={initialData?.type || "PLACE"}>
+          <SelectTrigger className="rounded-xl border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 h-12 focus:ring-blue-500 font-medium">
             <SelectValue placeholder="Selecciona un tipo" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
             <SelectItem value="PLACE">Lugar Turístico (Playa, Volcán...)</SelectItem>
             <SelectItem value="BUSINESS">Negocio (Restaurante, Hotel...)</SelectItem>
             <SelectItem value="EXPERIENCE">Experiencia (Tour, Surf...)</SelectItem>
@@ -86,28 +78,28 @@ export function CategoryForm({ initialData, onSuccess }: CategoryFormProps) {
         </Select>
       </div>
 
-      <div className="flex items-center justify-between rounded-xl border border-zinc-200 dark:border-zinc-800 p-4">
+      <div className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-slate-800 p-4">
         <div className="space-y-0.5">
-          <Label className="text-zinc-700 dark:text-zinc-300 font-bold">Solo Administradores</Label>
-          <p className="text-xs text-zinc-500">
+          <Label className="text-slate-700 dark:text-slate-300 font-bold">Solo Administradores</Label>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Solo administradores pueden utilizar esta categoría
           </p>
         </div>
         <input 
           type="checkbox"
-          className="h-5 w-5 rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500"
-          checked={adminOnly} 
-          onChange={(e) => setAdminOnly(e.target.checked)} 
+          name="adminOnly"
+          className="h-5 w-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+          defaultChecked={initialData?.adminOnly || false} 
         />
       </div>
 
       <div className="flex justify-end gap-3 pt-4">
         <Button 
           type="submit" 
-          disabled={loading}
-          className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl h-12 shadow-lg shadow-emerald-600/20"
+          disabled={isPending}
+          className="w-full bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-700 hover:to-emerald-700 text-white font-black rounded-xl h-12 shadow-lg shadow-blue-600/20"
         >
-          {loading ? (
+          {isPending ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               {t("formProcessing")}

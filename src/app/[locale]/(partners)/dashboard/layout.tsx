@@ -1,24 +1,23 @@
 import Link from "next/link";
-import { 
-  LayoutDashboard, 
-  MapPin, 
-  CalendarCheck, 
-  Settings, 
-  LogOut, 
+import {
+  LayoutDashboard,
+  MapPin,
+  CalendarCheck,
+  Settings,
+  LogOut,
   Home,
   Bell,
-  ChevronRight,
-  PlusCircle
+  ChevronRight
 } from "lucide-react";
 import { UserThemeProvider } from "@/components/UserThemeProvider";
 import { UserThemeToggle } from "@/components/UserThemeToggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuLabel, 
-  DropdownMenuSeparator, 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
@@ -36,7 +35,7 @@ export default async function DashboardLayout({
   const user = await getUserSession();
   const categories = await getCategories();
   const t = await getTranslations("Dashboard");
-  
+
   if (!user) {
     redirect("/login");
   }
@@ -56,7 +55,7 @@ export default async function DashboardLayout({
             </div>
           </Link>
         </div>
-        
+
         <div className="flex-1 overflow-y-auto py-8 px-4">
           <div className="mb-6 px-4">
             <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4">{t("nav.section")}</p>
@@ -70,14 +69,10 @@ export default async function DashboardLayout({
 
           <div className="mt-8 px-4">
             <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4">{t("nav.quickActions")}</p>
-            <AddDestinationDialog 
+            <AddDestinationDialog
               categories={categories}
-              customTrigger={
-                <button className="flex items-center gap-3 w-full px-4 py-3 bg-blue-600 text-white rounded-xl font-bold text-sm shadow-md shadow-blue-500/20 hover:bg-blue-700 transition-all active:scale-95 group">
-                  <PlusCircle className="h-5 w-5 transition-transform group-hover:rotate-90" />
-                  {t("nav.publishNew")}
-                </button>
-              }
+              triggerLabel={t("nav.publishNew")}
+              withIcon
             />
           </div>
         </div>
@@ -97,7 +92,7 @@ export default async function DashboardLayout({
           <div className="flex items-center gap-4">
             <h2 className="text-lg font-bold text-slate-800 dark:text-slate-200">{t("header.welcome", { name: user.name.split(" ")[0] })}</h2>
           </div>
-          
+
           <div className="flex items-center gap-4">
             <UserThemeToggle />
 
@@ -146,7 +141,7 @@ export default async function DashboardLayout({
             </DropdownMenu>
           </div>
         </header>
-        
+
         {/* Scrollable Content Area */}
         <div className="flex-1 p-10">
           <div className="max-w-6xl mx-auto">
@@ -160,8 +155,8 @@ export default async function DashboardLayout({
 
 function DashboardNavLink({ href, icon, label }: { href: string, icon: React.ReactNode, label: string }) {
   return (
-    <Link 
-      href={href} 
+    <Link
+      href={href}
       className="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 hover:shadow-sm rounded-xl font-bold text-sm transition-all duration-300 group"
     >
       <div className="transition-transform group-hover:scale-110 text-slate-400 group-hover:text-blue-500">

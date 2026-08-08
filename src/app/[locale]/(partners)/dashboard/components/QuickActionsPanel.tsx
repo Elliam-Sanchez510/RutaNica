@@ -1,6 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Users, PlusCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { AddDestinationDialog } from "../mis-destinos/AddDestinationDialog";
 
 export default function QuickActionsPanel({ t, categories }: any) {
@@ -17,11 +16,7 @@ export default function QuickActionsPanel({ t, categories }: any) {
         <CardContent>
           <AddDestinationDialog
             categories={categories}
-            customTrigger={
-              <Button className="bg-white text-blue-600 hover:bg-blue-50 rounded-xl font-black px-8">
-                {t("publishNow")}
-              </Button>
-            }
+            triggerLabel={t("publishNow")}
           />
         </CardContent>
       </Card>
