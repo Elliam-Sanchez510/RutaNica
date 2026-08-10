@@ -144,7 +144,7 @@ export default async function DestinationDetailPage({ params }: { params: Promis
             <div>
               <ReviewList reviews={destination.reviews} />
               {user && !isOwner && (
-                <ReviewForm destinationId={destination.id} />
+                <ReviewForm destinationId={destination.id} user={user} />
               )}
             </div>
           </div>

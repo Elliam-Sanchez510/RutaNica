@@ -15,6 +15,12 @@ enum DestinationType {
   EXPERIENCE
 }
 
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 model User {
   id                Int           @id @default(autoincrement())
   name              String
@@ -119,6 +125,8 @@ model Review {
   id            Int         @id @default(autoincrement())
   comment       String      @db.Text
   rating        Int
+  location      String?
+  status        ReviewStatus @default(PENDING)
   createdAt     DateTime    @default(now())
   userId        Int
   user          User        @relation(fields: [userId], references: [id])

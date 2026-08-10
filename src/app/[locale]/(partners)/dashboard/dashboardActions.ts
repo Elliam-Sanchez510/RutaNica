@@ -88,6 +88,125 @@ export async function updateReservationStatus(id: number, status: string) {
     revalidatePath("/dashboard/mis-reservas");
 }
 
+type ReviewModerationStatus = "PENDING" | "APPROVED" | "REJECTED";
+
+async function refreshDestinationRating(destinationId: number) {
+    const approvedReviews = await prisma.review.findMany({
+        where: {
+            destinationId,
+            status: "APPROVED"
+        },
+        select: { rating: true }
+    });
+
+    const totalRating = approvedReviews.reduce((acc, review) => acc + review.rating, 0);
+    const averageRating = approvedReviews.length > 0 ? totalRating / approvedReviews.length : 0;
+
+    await prisma.destination.update({
+        where: { id: destinationId },
+        data: { rating: averageRating }
+    });
+}
+
+export async function getReceivedReviews(status?: ReviewModerationStatus) {
+    const user = await getUserSession();
+    if (!user) throw new Error("No autenticado");
+
+    return await prisma.review.findMany({
+        where: {
+            destination: { ownerId: user.id },
+            ...(status ? { status } : {})
+        },
+        include: {
+            destination: {
+                select: {
+                    id: true,
+                    name: true,
+                    location: true
+                }
+            },
+            user: {
+                select: {
+                    name: true,
+                    email: true,
+                    image: true
+                }
+            }
+        },
+        orderBy: { createdAt: "desc" }
+    });
+}
+
+export async function getReviewModerationStats() {
+    const user = await getUserSession();
+    if (!user) throw new Error("No autenticado");
+
+    const baseWhere = {
+        destination: { ownerId: user.id }
+    };
+
+    const [total, pending, approved, rejected] = await Promise.all([
+        prisma.review.count({ where: baseWhere }),
+        prisma.review.count({ where: { ...baseWhere, status: "PENDING" } }),
+        prisma.review.count({ where: { ...baseWhere, status: "APPROVED" } }),
+        prisma.review.count({ where: { ...baseWhere, status: "REJECTED" } })
+    ]);
+
+    return { total, pending, approved, rejected };
+}
+
+export async function updateReviewStatus(id: number, status: ReviewModerationStatus) {
+    const user = await getUserSession();
+    if (!user) throw new Error("No autenticado");
+
+    const review = await prisma.review.findFirst({
+        where: {
+            id,
+            destination: { ownerId: user.id }
+        },
+        select: {
+            id: true,
+            destinationId: true
+        }
+    });
+
+    if (!review) throw new Error("Reseña no encontrada o no autorizada");
+
+    await prisma.review.update({
+        where: { id },
+        data: { status }
+    });
+
+    await refreshDestinationRating(review.destinationId);
+
+    revalidatePath("/dashboard/testimoniales");
+    revalidatePath(`/destinos/${review.destinationId}`);
+}
+
+export async function deleteReview(id: number) {
+    const user = await getUserSession();
+    if (!user) throw new Error("No autenticado");
+
+    const review = await prisma.review.findFirst({
+        where: {
+            id,
+            destination: { ownerId: user.id }
+        },
+        select: {
+            id: true,
+            destinationId: true
+        }
+    });
+
+    if (!review) throw new Error("Reseña no encontrada o no autorizada");
+
+    await prisma.review.delete({ where: { id } });
+    await refreshDestinationRating(review.destinationId);
+
+    revalidatePath("/dashboard/testimoniales");
+    revalidatePath(`/destinos/${review.destinationId}`);
+}
+
 /**
  * Obtiene todas las categorías disponibles
  */

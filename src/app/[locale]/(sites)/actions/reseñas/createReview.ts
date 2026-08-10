@@ -14,9 +14,10 @@ export async function createReview(formData: FormData) {
 
         const destinationId = parseInt(formData.get("destinationId") as string);
         const rating = parseInt(formData.get("rating") as string);
+        const location = formData.get("location") as string;
         const comment = formData.get("comment") as string;
 
-        if (!destinationId || !rating || !comment) {
+        if (!destinationId || !rating || !location?.trim() || !comment?.trim()) {
             return { error: "Todos los campos son obligatorios." };
         }
 
@@ -29,14 +30,19 @@ export async function createReview(formData: FormData) {
             data: {
                 comment,
                 rating,
+                location: location.trim(),
+                status: "PENDING",
                 userId: user.id,
                 destinationId
             }
         });
 
-        // Recalcular el rating promedio del destino
+        // Recalcular el rating promedio publico del destino
         const allReviews = await prisma.review.findMany({
-            where: { destinationId }
+            where: {
+                destinationId,
+                status: "APPROVED"
+            }
         });
 
         const totalRating = allReviews.reduce((acc, review) => acc + review.rating, 0);

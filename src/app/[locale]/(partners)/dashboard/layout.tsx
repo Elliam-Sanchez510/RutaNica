@@ -7,7 +7,8 @@ import {
   LogOut,
   Home,
   Bell,
-  ChevronRight
+  ChevronRight,
+  MessageSquareText
 } from "lucide-react";
 import { UserThemeProvider } from "@/components/UserThemeProvider";
 import { UserThemeToggle } from "@/components/UserThemeToggle";
@@ -63,6 +64,7 @@ export default async function DashboardLayout({
               <DashboardNavLink href="/dashboard" icon={<Home className="h-5 w-5" />} label={t("nav.home")} />
               <DashboardNavLink href="/dashboard/mis-destinos" icon={<MapPin className="h-5 w-5" />} label={t("nav.destinations")} />
               <DashboardNavLink href="/dashboard/mis-reservas" icon={<CalendarCheck className="h-5 w-5" />} label={t("nav.reservations")} />
+              <DashboardNavLink href="/dashboard/testimoniales" icon={<MessageSquareText className="h-5 w-5" />} label="Testimoniales" />
               <DashboardNavLink href="/dashboard/configuracion" icon={<Settings className="h-5 w-5" />} label={t("nav.settings")} />
             </nav>
           </div>

@@ -17,6 +17,9 @@ export async function getDestinationById(id: number) {
                     }
                 },
                 reviews: {
+                    where: {
+                        status: "APPROVED"
+                    },
                     include: {
                         user: {
                             select: {
