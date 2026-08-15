@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { MapPin, Search, ImageIcon } from "lucide-react";
+import { MapPin, Search, ImageIcon, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -7,6 +7,14 @@ import { AddDestinationDialog } from "./AddDestinationDialog";
 import { PartnerDestinationActions } from "./PartnerDestinationActions";
 import { getTranslations } from "next-intl/server";
 import { getCategories, getMyDestinations } from "../dashboardActions";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from "@/components/ui/table";
 
 export default async function MisDestinosPage() {
   const t = await getTranslations("Dashboard.destinations");
@@ -18,95 +26,128 @@ export default async function MisDestinosPage() {
       {/* Header Section */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight">{t("title")}</h1>
-          <p className="text-slate-500 font-medium">{t("subtitle")}</p>
+          <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">{t("title")}</h1>
+          <p className="text-slate-500 dark:text-slate-400 font-medium">{t("subtitle")}</p>
         </div>
-        
+
         <AddDestinationDialog categories={categories} />
       </div>
 
       {/* Search and Filters */}
-      <div className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+      <div className="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-          <Input 
+          <Input
             placeholder={t("searchPlaceholder")}
-            className="pl-10 bg-slate-50 border-none rounded-xl h-11 w-full"
+            className="pl-10 bg-slate-50 dark:bg-slate-800 border-none rounded-xl h-11 w-full text-slate-900 dark:text-slate-100"
           />
         </div>
-        <Button variant="outline" className="rounded-xl border-slate-200 h-11 font-bold text-slate-600 px-6">
+        <Button variant="outline" className="rounded-xl border-slate-200 dark:border-slate-700 h-11 font-bold text-slate-600 dark:text-slate-300 px-6">
           {t("filter")}
         </Button>
       </div>
 
-      {/* Destinations Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {destinations.map((dest) => (
-          <Card key={dest.id} className="group border-none shadow-sm bg-white rounded-[2rem] overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 border border-slate-100">
-            <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
-              {dest.image ? (
-                <img 
-                  src={dest.image} 
-                  alt={dest.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              ) : (
-                <div className="flex items-center justify-center h-full text-slate-300">
-                  <ImageIcon className="h-12 w-12" />
-                </div>
-              )}
-              <div className="absolute top-4 left-4">
-                <Badge className="bg-white/90 backdrop-blur-md text-blue-600 hover:bg-white border-none font-bold px-3 py-1 rounded-full shadow-sm">
-                  {dest.category.name}
-                </Badge>
-              </div>
-            </div>
-            
-            <CardContent className="p-6">
-              <div className="flex justify-between items-start mb-2">
-                <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">{dest.name}</h3>
-                <span className="text-sm font-black text-blue-600 bg-blue-50 px-2 py-1 rounded-lg">{dest.price}</span>
-              </div>
-              
-              <div className="flex items-center gap-1.5 text-slate-500 mb-4">
-                <MapPin className="h-4 w-4 text-red-400" />
-                <span className="text-xs font-medium line-clamp-1">{dest.location}</span>
-              </div>
+      {/* Destinations Table */}
+      <Card className="border-none shadow-xl bg-slate-950 text-slate-100 rounded-[2.5rem] overflow-hidden border border-slate-900">
+        <CardContent className="p-0">
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader className="bg-slate-900/80 border-b border-slate-800/80">
+                <TableRow className="hover:bg-transparent border-slate-800/80">
+                  <TableHead className="w-16 px-6 py-5 font-black text-slate-400 text-center">N°</TableHead>
+                  <TableHead className="px-6 py-5 font-black text-slate-400">Destino / Descripción</TableHead>
+                  <TableHead className="px-6 py-5 font-black text-slate-400">Categoría</TableHead>
+                  <TableHead className="px-6 py-5 font-black text-slate-400">Ubicación</TableHead>
+                  <TableHead className="px-6 py-5 font-black text-slate-400">Precio</TableHead>
+                  <TableHead className="w-24 px-6 py-5 font-black text-slate-400 text-right">Acciones</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {destinations.map((dest, index) => (
+                  <TableRow
+                    key={dest.id}
+                    className="border-b border-slate-900 hover:bg-slate-900/30 transition-colors"
+                  >
+                    <TableCell className="px-6 py-5 font-black text-slate-400 text-center">
+                      {index + 1}
+                    </TableCell>
+                    <TableCell className="px-6 py-5">
+                      <div className="flex items-center gap-4">
+                        <div className="relative h-14 w-20 rounded-xl overflow-hidden bg-slate-800 border border-slate-800 shrink-0 shadow-inner">
+                          {dest.image ? (
+                            <img
+                              src={dest.image}
+                              alt={dest.name}
+                              className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                            />
+                          ) : (
+                            <div className="flex items-center justify-center h-full text-slate-500">
+                              <ImageIcon className="h-6 w-6" />
+                            </div>
+                          )}
+                        </div>
+                        <div className="space-y-1 max-w-md">
+                          <p className="font-bold text-base text-slate-100 hover:text-blue-400 transition-colors">
+                            {dest.name}
+                          </p>
+                          <p className="text-xs text-slate-400 line-clamp-1 font-medium leading-relaxed">
+                            {dest.description}
+                          </p>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-5">
+                      <Badge className="bg-blue-900/30 text-blue-400 border border-blue-800/40 font-bold px-3 py-1 rounded-full shadow-sm">
+                        <Tag className="mr-1.5 h-3.5 w-3.5" />
+                        {dest.category.name}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="px-6 py-5">
+                      <div className="flex items-center gap-2 text-slate-300">
+                        <MapPin className="h-4 w-4 text-rose-500 shrink-0" />
+                        <span className="text-sm font-medium line-clamp-1">{dest.location}</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-5">
+                      <span className="text-sm font-black text-emerald-400 bg-emerald-950/40 px-3 py-1.5 rounded-lg border border-emerald-900/50">
+                        {dest.price || "N/A"}
+                      </span>
+                    </TableCell>
+                    <TableCell className="px-6 py-5 text-right">
+                      <PartnerDestinationActions
+                        destination={dest}
+                        categories={categories}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
 
-              <p className="text-slate-600 text-sm line-clamp-2 mb-6 font-medium leading-relaxed">
-                {dest.description}
-              </p>
-
-              <div className="flex items-center justify-between pt-4 border-t border-slate-50">
-                <div className="ml-auto">
-                  <PartnerDestinationActions
-                    destination={dest}
-                    categories={categories}
-                  />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-
-        {/* Empty State */}
-        {destinations.length === 0 && (
-          <div className="col-span-full py-20 text-center bg-white rounded-[3rem] border-2 border-dashed border-slate-200">
-            <div className="h-20 w-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6">
-              <MapPin className="h-10 w-10 text-slate-300" />
-            </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">{t("emptyTitle")}</h3>
-            <p className="text-slate-500 max-w-sm mx-auto mb-8 font-medium">
-              {t("emptyDesc")}
-            </p>
-            <AddDestinationDialog 
-              categories={categories} 
-              buttonText={t("emptyCta")}
-              className="px-8"
-            />
+                {/* Empty State */}
+                {destinations.length === 0 && (
+                  <TableRow>
+                    <TableCell colSpan={6} className="py-20 text-center hover:bg-transparent">
+                      <div className="max-w-sm mx-auto">
+                        <div className="h-20 w-20 bg-slate-900/60 rounded-full flex items-center justify-center mx-auto mb-6 border border-slate-800">
+                          <MapPin className="h-10 w-10 text-slate-500" />
+                        </div>
+                        <h3 className="text-xl font-bold text-slate-200 mb-2">{t("emptyTitle")}</h3>
+                        <p className="text-slate-400 mb-8 font-medium">
+                          {t("emptyDesc")}
+                        </p>
+                        <AddDestinationDialog
+                          categories={categories}
+                          buttonText={t("emptyCta")}
+                          className="px-8 bg-blue-600 hover:bg-blue-700 text-white"
+                        />
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
           </div>
-        )}
-      </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
