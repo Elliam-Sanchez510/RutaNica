@@ -48,32 +48,32 @@ export default async function MisDestinosPage() {
       </div>
 
       {/* Destinations Table */}
-      <Card className="border-none shadow-xl bg-slate-950 text-slate-100 rounded-[2.5rem] overflow-hidden border border-slate-900">
+      <Card className="border border-slate-200/80 bg-white text-slate-900 shadow-lg dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 rounded-3xl overflow-hidden">
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <Table>
-              <TableHeader className="bg-slate-900/80 border-b border-slate-800/80">
-                <TableRow className="hover:bg-transparent border-slate-800/80">
-                  <TableHead className="w-16 px-6 py-5 font-black text-slate-400 text-center">N°</TableHead>
-                  <TableHead className="px-6 py-5 font-black text-slate-400">Destino / Descripción</TableHead>
-                  <TableHead className="px-6 py-5 font-black text-slate-400">Categoría</TableHead>
-                  <TableHead className="px-6 py-5 font-black text-slate-400">Ubicación</TableHead>
-                  <TableHead className="px-6 py-5 font-black text-slate-400">Precio</TableHead>
-                  <TableHead className="w-24 px-6 py-5 font-black text-slate-400 text-right">Acciones</TableHead>
+              <TableHeader className="bg-slate-100/90 border-b border-slate-200/80 dark:bg-slate-900/80 dark:border-slate-800/80">
+                <TableRow className="hover:bg-transparent border-slate-200/80 dark:border-slate-800/80">
+                  <TableHead className="w-16 px-6 py-5 font-black text-slate-500 dark:text-slate-400 text-center">N°</TableHead>
+                  <TableHead className="px-6 py-5 font-black text-slate-500 dark:text-slate-400">Destino / Descripción</TableHead>
+                  <TableHead className="px-6 py-5 font-black text-slate-500 dark:text-slate-400">Categoría</TableHead>
+                  <TableHead className="px-6 py-5 font-black text-slate-500 dark:text-slate-400">Ubicación</TableHead>
+                  <TableHead className="px-6 py-5 font-black text-slate-500 dark:text-slate-400">Precio</TableHead>
+                  <TableHead className="w-24 px-6 py-5 font-black text-slate-500 dark:text-slate-400 text-right">Acciones</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {destinations.map((dest, index) => (
                   <TableRow
                     key={dest.id}
-                    className="border-b border-slate-900 hover:bg-slate-900/30 transition-colors"
+                    className="border-b border-slate-200/80 hover:bg-slate-50/80 transition-colors dark:border-slate-900 dark:hover:bg-slate-900/30"
                   >
-                    <TableCell className="px-6 py-5 font-black text-slate-400 text-center">
+                    <TableCell className="px-6 py-5 font-black text-slate-500 dark:text-slate-400 text-center">
                       {index + 1}
                     </TableCell>
                     <TableCell className="px-6 py-5">
                       <div className="flex items-center gap-4">
-                        <div className="relative h-14 w-20 rounded-xl overflow-hidden bg-slate-800 border border-slate-800 shrink-0 shadow-inner">
+                        <div className="relative h-14 w-20 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm shrink-0 dark:bg-slate-800 dark:border-slate-800">
                           {dest.image ? (
                             <img
                               src={dest.image}
@@ -81,35 +81,35 @@ export default async function MisDestinosPage() {
                               className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
                             />
                           ) : (
-                            <div className="flex items-center justify-center h-full text-slate-500">
+                            <div className="flex items-center justify-center h-full text-slate-400 dark:text-slate-500">
                               <ImageIcon className="h-6 w-6" />
                             </div>
                           )}
                         </div>
                         <div className="space-y-1 max-w-md">
-                          <p className="font-bold text-base text-slate-100 hover:text-blue-400 transition-colors">
+                          <p className="font-bold text-base text-slate-900 transition-colors hover:text-blue-600 dark:text-slate-100 dark:hover:text-blue-400">
                             {dest.name}
                           </p>
-                          <p className="text-xs text-slate-400 line-clamp-1 font-medium leading-relaxed">
+                          <p className="text-xs text-slate-500 line-clamp-1 font-medium leading-relaxed dark:text-slate-400">
                             {dest.description}
                           </p>
                         </div>
                       </div>
                     </TableCell>
                     <TableCell className="px-6 py-5">
-                      <Badge className="bg-blue-900/30 text-blue-400 border border-blue-800/40 font-bold px-3 py-1 rounded-full shadow-sm">
+                      <Badge className="border border-blue-200 bg-blue-100 text-blue-700 font-bold px-3 py-1 rounded-full shadow-sm dark:border-blue-800/40 dark:bg-blue-900/30 dark:text-blue-400">
                         <Tag className="mr-1.5 h-3.5 w-3.5" />
                         {dest.category.name}
                       </Badge>
                     </TableCell>
                     <TableCell className="px-6 py-5">
-                      <div className="flex items-center gap-2 text-slate-300">
+                      <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
                         <MapPin className="h-4 w-4 text-rose-500 shrink-0" />
                         <span className="text-sm font-medium line-clamp-1">{dest.location}</span>
                       </div>
                     </TableCell>
                     <TableCell className="px-6 py-5">
-                      <span className="text-sm font-black text-emerald-400 bg-emerald-950/40 px-3 py-1.5 rounded-lg border border-emerald-900/50">
+                      <span className="text-sm font-black text-emerald-700 bg-emerald-100 px-3 py-1.5 rounded-lg border border-emerald-200 dark:text-emerald-400 dark:bg-emerald-950/40 dark:border-emerald-900/50">
                         {dest.price || "N/A"}
                       </span>
                     </TableCell>
@@ -127,11 +127,11 @@ export default async function MisDestinosPage() {
                   <TableRow>
                     <TableCell colSpan={6} className="py-20 text-center hover:bg-transparent">
                       <div className="max-w-sm mx-auto">
-                        <div className="h-20 w-20 bg-slate-900/60 rounded-full flex items-center justify-center mx-auto mb-6 border border-slate-800">
-                          <MapPin className="h-10 w-10 text-slate-500" />
+                        <div className="h-20 w-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6 border border-slate-200 dark:bg-slate-900/60 dark:border-slate-800">
+                          <MapPin className="h-10 w-10 text-slate-400 dark:text-slate-500" />
                         </div>
-                        <h3 className="text-xl font-bold text-slate-200 mb-2">{t("emptyTitle")}</h3>
-                        <p className="text-slate-400 mb-8 font-medium">
+                        <h3 className="text-xl font-bold text-slate-800 mb-2 dark:text-slate-200">{t("emptyTitle")}</h3>
+                        <p className="text-slate-500 mb-8 font-medium dark:text-slate-400">
                           {t("emptyDesc")}
                         </p>
                         <AddDestinationDialog

@@ -13,6 +13,11 @@ enum DestinationType {
   PLACE
   BUSINESS
   EXPERIENCE
+  ACUATICAS
+  AVENTURA
+  CICLISMO
+  FOTOGRAFIA
+  EXTREMAS
 }
 
 enum ReviewStatus {

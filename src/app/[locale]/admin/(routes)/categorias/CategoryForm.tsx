@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DestinationType } from "@prisma/client";
+import type { DestinationType } from "@prisma/client";
 
 interface CategoryFormProps {
   initialData?: {
@@ -74,6 +74,11 @@ export function CategoryForm({ initialData, onSuccess }: CategoryFormProps) {
             <SelectItem value="PLACE">Lugar Turístico (Playa, Volcán...)</SelectItem>
             <SelectItem value="BUSINESS">Negocio (Restaurante, Hotel...)</SelectItem>
             <SelectItem value="EXPERIENCE">Experiencia (Tour, Surf...)</SelectItem>
+            <SelectItem value="ACUATICAS">Acuáticas</SelectItem>
+            <SelectItem value="AVENTURA">Aventura</SelectItem>
+            <SelectItem value="CICLISMO">Ciclismo</SelectItem>
+            <SelectItem value="FOTOGRAFIA">Fotografía</SelectItem>
+            <SelectItem value="EXTREMAS">Extremas</SelectItem>
           </SelectContent>
         </Select>
       </div>
