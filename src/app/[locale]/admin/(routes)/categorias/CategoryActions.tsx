@@ -2,20 +2,20 @@
 
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
-import { 
-  Trash2, 
-  Pencil, 
-  Loader2 
+import {
+  Trash2,
+  Pencil,
+  Loader2
 } from "lucide-react";
 import { deleteCategory } from "../../actions/categorias/deleteCategory";
 import { toast } from "sonner";
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogDescription, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogTrigger 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger
 } from "@/components/ui/dialog";
 import {
   AlertDialog,
@@ -35,7 +35,7 @@ interface CategoryActionsProps {
   category: {
     id: number;
     name: string;
-    type: any;
+    description?: string | null;
     adminOnly: boolean;
   };
 }
@@ -61,9 +61,9 @@ export function CategoryActions({ category }: CategoryActionsProps) {
     <div className="flex items-center justify-end gap-2">
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
         <DialogTrigger asChild>
-          <Button 
-            variant="ghost" 
-            size="icon" 
+          <Button
+            variant="ghost"
+            size="icon"
             className="h-9 w-9 rounded-full text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-all"
           >
             <Pencil className="h-4 w-4" />
@@ -76,23 +76,23 @@ export function CategoryActions({ category }: CategoryActionsProps) {
               {t("editDialogDesc")}
             </DialogDescription>
           </DialogHeader>
-          <CategoryForm 
-            initialData={{ 
-              id: category.id, 
-              name: category.name, 
-              type: category.type,
-              adminOnly: category.adminOnly 
-            }} 
-            onSuccess={() => setIsEditDialogOpen(false)} 
+          <CategoryForm
+            initialData={{
+              id: category.id,
+              name: category.name,
+              description: category.description,
+              adminOnly: category.adminOnly
+            }}
+            onSuccess={() => setIsEditDialogOpen(false)}
           />
         </DialogContent>
       </Dialog>
 
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          <Button 
-            variant="ghost" 
-            size="icon" 
+          <Button
+            variant="ghost"
+            size="icon"
             disabled={isPending}
             className="h-9 w-9 rounded-full text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-all"
           >
@@ -112,7 +112,7 @@ export function CategoryActions({ category }: CategoryActionsProps) {
             <AlertDialogCancel className="rounded-xl font-bold border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
               Cancelar
             </AlertDialogCancel>
-            <AlertDialogAction 
+            <AlertDialogAction
               onClick={handleDelete}
               className="bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold"
             >

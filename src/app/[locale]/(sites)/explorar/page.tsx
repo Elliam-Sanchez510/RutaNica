@@ -59,7 +59,7 @@ export default async function ExplorarPage({ searchParams }: PageProps) {
 
                 {/* Chips de categorías (cliente mínimo, actualiza ?categoryId=) */}
                 <Suspense>
-                    <CategoryFilter categories={categories} />
+                    <CategoryFilter categories={categories.map(c => ({ id: c.id, name: c.name, color: null, icon: null }))} />
                 </Suspense>
 
                 {/* Destinos - renderizados en el servidor con los filtros aplicados */}

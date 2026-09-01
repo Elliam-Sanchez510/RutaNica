@@ -14,6 +14,7 @@ import {
   Bell,
   Menu,
   Tag,
+  Zap,
   ChevronRight,
   Pin,
   PinOff,
@@ -112,6 +113,7 @@ export function AdminShell({
               <AdminNavLink href="/admin/reservaciones" isOpen={isOpen} icon={<Bell className="h-5 w-5" />} label={t("nav.reservations")} />
               <AdminNavLink href="/admin/usuarios" isOpen={isOpen} icon={<Users className="h-5 w-5" />} label={t("nav.users")} />
               <AdminNavLink href="/admin/categorias" isOpen={isOpen} icon={<Tag className="h-5 w-5" />} label={t("nav.categories")} />
+              <AdminNavLink href="/admin/actividades" isOpen={isOpen} icon={<Zap className="h-5 w-5" />} label={t("nav.activities")} />
             </nav>
 
             <div

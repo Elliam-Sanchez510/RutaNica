@@ -65,7 +65,7 @@ export default async function ActividadesPage({ searchParams }: PageProps) {
 
                 {/* Filtro de tipos - cliente mínimo, actualiza ?categoryId= */}
                 <Suspense>
-                    <ActivityTypeFilter categories={categories} />
+                <ActivityTypeFilter categories={categories.map(c => ({ id: c.id, name: c.name, color: null, icon: null }))} />
                 </Suspense>
 
                 {/* Actividades - renderizadas en el servidor con filtros aplicados */}

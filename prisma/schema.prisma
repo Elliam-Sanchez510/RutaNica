@@ -92,19 +92,20 @@ model Category {
   id           Int           @id @default(autoincrement())
   name         String        @unique
   description  String?       @db.Text
-  color        String?
-  icon         String?
   adminOnly    Boolean       @default(false)
   destinations Destination[]
+  activities   Activity[]
 }
 
 model Activity {
   id           Int                   @id @default(autoincrement())
-  name         String                @unique
+  name         String
   description  String?               @db.Text
-  color        String?
-  icon         String?
+  categoryId   Int
+  category     Category              @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   destinations DestinationActivity[]
+
+  @@unique([name, categoryId])
 }
 
 model DestinationActivity {

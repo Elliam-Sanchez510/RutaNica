@@ -323,6 +323,8 @@
       "formCreate": "Create Category",
       "formUpdate": "Save Changes",
       "formProcessing": "Processing...",
+      "description": "Description",
+      "descriptionPlaceholder": "Category description (optional)",
       "createSuccess": "Category created successfully",
       "updateSuccess": "Category updated successfully",
       "deleteSuccess": "Category deleted",
