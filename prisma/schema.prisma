@@ -9,17 +9,6 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-enum DestinationType {
-  PLACE
-  BUSINESS
-  EXPERIENCE
-  ACUATICAS
-  AVENTURA
-  CICLISMO
-  FOTOGRAFIA
-  EXTREMAS
-}
-
 enum ReviewStatus {
   PENDING
   APPROVED
@@ -78,35 +67,53 @@ model Session {
 }
 
 model Destination {
-  id           Int             @id @default(autoincrement())
+  id           Int                   @id @default(autoincrement())
   name         String
   location     String
-  description  String          @db.Text
+  description  String                @db.Text
   price        String?
   image        String?
-  rating       Float?          @default(0)
+  rating       Float?                @default(0)
   latitude     Float?
   longitude    Float?
-  createdAt    DateTime        @default(now())
-  updatedAt    DateTime        @updatedAt
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
   categoryId   Int
-  category     Category        @relation(fields: [categoryId], references: [id])
-  // Opcional porque una playa o volcán no tienen dueño
+  category     Category              @relation(fields: [categoryId], references: [id])
   ownerId      Int?
-  owner        User?           @relation("UserOwnedDestinations", fields: [ownerId], references: [id])
+  owner        User?                 @relation("UserOwnedDestinations", fields: [ownerId], references: [id])
   reservations Reservation[]
   reviews      Review[]
   routeStops   RouteStop[]
+  activities   DestinationActivity[]
 }
 
 model Category {
-  id           Int             @id @default(autoincrement())
-  name         String          @unique
+  id           Int           @id @default(autoincrement())
+  name         String        @unique
+  description  String?       @db.Text
   color        String?
   icon         String?
-  type         DestinationType @default(PLACE)
-  adminOnly    Boolean         @default(false)
+  adminOnly    Boolean       @default(false)
   destinations Destination[]
+}
+
+model Activity {
+  id           Int                   @id @default(autoincrement())
+  name         String                @unique
+  description  String?               @db.Text
+  color        String?
+  icon         String?
+  destinations DestinationActivity[]
+}
+
+model DestinationActivity {
+  destinationId Int
+  activityId    Int
+  destination   Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  activity      Activity    @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@id([destinationId, activityId])
 }
 
 model Reservation {
@@ -127,16 +134,16 @@ model Reservation {
 }
 
 model Review {
-  id            Int         @id @default(autoincrement())
-  comment       String      @db.Text
+  id            Int          @id @default(autoincrement())
+  comment       String       @db.Text
   rating        Int
   location      String?
   status        ReviewStatus @default(PENDING)
-  createdAt     DateTime    @default(now())
+  createdAt     DateTime     @default(now())
   userId        Int
-  user          User        @relation(fields: [userId], references: [id])
+  user          User         @relation(fields: [userId], references: [id])
   destinationId Int
-  destination   Destination @relation(fields: [destinationId], references: [id])
+  destination   Destination  @relation(fields: [destinationId], references: [id])
 }
 
 model Route {
