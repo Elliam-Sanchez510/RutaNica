@@ -9,46 +9,36 @@ import { updateActivity } from "../../actions/actividades/updateActivities";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 
-interface Category {
-  id: number;
-  name: string;
-}
-
 interface ActivityFormProps {
-  categories: Category[];
-  defaultCategoryId?: number;
   initialData?: {
     id: number;
     name: string;
     description?: string | null;
-    categoryId: number;
   };
   onSuccess?: () => void;
 }
 
-export function ActivityForm({
-  categories,
-  defaultCategoryId,
-  initialData,
-  onSuccess,
-}: ActivityFormProps) {
+export function ActivityForm({ initialData, onSuccess }: ActivityFormProps) {
   const isEditing = !!initialData;
 
   const [, formAction, isPending] = useActionState(
     async (_prevState: unknown, formData: FormData) => {
       const name = formData.get("name") as string;
       const description = formData.get("description") as string | null;
-      const categoryId = Number(formData.get("categoryId"));
 
       if (!name?.trim()) return;
 
       try {
         if (isEditing) {
-          await updateActivity(initialData.id, name, categoryId, description || undefined);
+          await updateActivity(
+            initialData.id,
+            name,
+            description || undefined
+          );
           toast.success("Actividad actualizada correctamente");
         } else {
-          await saveActivity(name, categoryId, description || undefined);
-          toast.success("Actividad creada correctamente");
+          await saveActivity(name, description || undefined);
+          toast.success("Actividad creada en el catálogo");
         }
         onSuccess?.();
       } catch (error: unknown) {
@@ -61,30 +51,12 @@ export function ActivityForm({
 
   return (
     <form action={formAction} className="space-y-5 pt-4">
-      {/* Categoría */}
-      <div className="space-y-2">
-        <Label htmlFor="categoryId" className="text-slate-700 dark:text-slate-300 font-bold">
-          Categoría
-        </Label>
-        <select
-          id="categoryId"
-          name="categoryId"
-          required
-          defaultValue={initialData?.categoryId ?? defaultCategoryId ?? ""}
-          className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 px-3 h-12 text-sm font-medium text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        >
-          <option value="" disabled>Selecciona una categoría...</option>
-          {categories.map((cat) => (
-            <option key={cat.id} value={cat.id}>
-              {cat.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
       {/* Nombre */}
       <div className="space-y-2">
-        <Label htmlFor="name" className="text-slate-700 dark:text-slate-300 font-bold">
+        <Label
+          htmlFor="name"
+          className="text-slate-700 dark:text-slate-300 font-bold"
+        >
           Nombre de la actividad
         </Label>
         <Input
@@ -99,7 +71,10 @@ export function ActivityForm({
 
       {/* Descripción */}
       <div className="space-y-2">
-        <Label htmlFor="description" className="text-slate-700 dark:text-slate-300 font-bold">
+        <Label
+          htmlFor="description"
+          className="text-slate-700 dark:text-slate-300 font-bold"
+        >
           Descripción{" "}
           <span className="text-slate-400 font-normal text-xs">(opcional)</span>
         </Label>
@@ -125,7 +100,7 @@ export function ActivityForm({
         ) : isEditing ? (
           "Actualizar actividad"
         ) : (
-          "Crear actividad"
+          "Crear en catálogo"
         )}
       </Button>
     </form>

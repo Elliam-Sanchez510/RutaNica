@@ -27,14 +27,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Zap, Plus, Layers, FolderOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ActivityForm } from "./ActivityForm";
+import { AssignActivityForm } from "./AssignActivityForm";
 import { ActivityActions } from "./ActivityActions";
 
 interface Activity {
   id: number;
   name: string;
   description: string | null;
-  categoryId: number;
   _count: { destinations: number };
 }
 
@@ -45,23 +44,32 @@ interface CategoryWithActivities {
   activities: Activity[];
 }
 
+interface ActivityCatalogItem {
+  id: number;
+  name: string;
+  description: string | null;
+}
+
 interface ActivityCategoryTabsProps {
   categoriesWithActivities: CategoryWithActivities[];
-  allCategories: { id: number; name: string }[];
+  allActivities: ActivityCatalogItem[];
 }
 
 export function ActivityCategoryTabs({
   categoriesWithActivities,
-  allCategories,
+  allActivities,
 }: ActivityCategoryTabsProps) {
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
     categoriesWithActivities[0]?.id ?? null
   );
-  const [isAddOpen, setIsAddOpen] = useState(false);
+  const [isAssignOpen, setIsAssignOpen] = useState(false);
 
   const selectedCategory = categoriesWithActivities.find(
     (c) => c.id === selectedCategoryId
   );
+
+  const assignedActivityIds =
+    selectedCategory?.activities.map((a) => a.id) ?? [];
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6">
@@ -120,31 +128,34 @@ export function ActivityCategoryTabs({
           <div>
             <CardTitle className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
               <Zap className="h-5 w-5 text-amber-500" />
-              {selectedCategory ? selectedCategory.name : "Selecciona una categoría"}
+              {selectedCategory
+                ? selectedCategory.name
+                : "Selecciona una categoría"}
             </CardTitle>
             {selectedCategory && (
               <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                 {selectedCategory.activities.length} actividad
-                {selectedCategory.activities.length !== 1 ? "es" : ""}
+                {selectedCategory.activities.length !== 1 ? "es" : ""} asignada
+                {selectedCategory.activities.length !== 1 ? "s" : ""}
               </p>
             )}
           </div>
 
           {selectedCategory && (
-            <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
+            <Dialog open={isAssignOpen} onOpenChange={setIsAssignOpen}>
               <DialogTrigger asChild>
                 <Button
                   size="sm"
                   className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-xl font-bold shadow shadow-orange-400/20 gap-1.5"
                 >
                   <Plus className="h-4 w-4" />
-                  Agregar
+                  Asignar
                 </Button>
               </DialogTrigger>
               <DialogContent className="rounded-3xl border-none shadow-2xl bg-white dark:bg-slate-900">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black text-slate-900 dark:text-white">
-                    Nueva actividad
+                    Asignar actividad
                   </DialogTitle>
                   <DialogDescription className="font-medium text-slate-500 dark:text-slate-400">
                     Agregar actividad a{" "}
@@ -153,10 +164,11 @@ export function ActivityCategoryTabs({
                     </span>
                   </DialogDescription>
                 </DialogHeader>
-                <ActivityForm
-                  categories={allCategories}
-                  defaultCategoryId={selectedCategory.id}
-                  onSuccess={() => setIsAddOpen(false)}
+                <AssignActivityForm
+                  allActivities={allActivities}
+                  categoryId={selectedCategory.id}
+                  assignedActivityIds={assignedActivityIds}
+                  onSuccess={() => setIsAssignOpen(false)}
                 />
               </DialogContent>
             </Dialog>
@@ -175,10 +187,12 @@ export function ActivityCategoryTabs({
             <div className="py-24 text-center">
               <Layers className="h-14 w-14 text-slate-200 dark:text-slate-800 mx-auto mb-4" />
               <p className="text-slate-500 font-bold dark:text-slate-400">
-                Sin actividades aún
+                Sin actividades asignadas
               </p>
               <p className="text-slate-400 text-sm mt-1 font-medium">
-                Agrega la primera actividad para{" "}
+                Usa el botón{" "}
+                <span className="font-bold">Asignar</span> para vincular
+                actividades del catálogo a{" "}
                 <span className="font-bold">{selectedCategory.name}</span>
               </p>
             </div>
@@ -186,14 +200,17 @@ export function ActivityCategoryTabs({
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent border-slate-100 dark:border-slate-800">
-                  <TableHead className="px-6 py-4 font-bold text-slate-400 w-[60px]">ID</TableHead>
-                  <TableHead className="px-6 py-4 font-bold text-slate-400">Actividad</TableHead>
-                  <TableHead className="px-6 py-4 font-bold text-slate-400">Descripción</TableHead>
-                  <TableHead className="px-6 py-4 font-bold text-slate-400 text-center">
-                    Destinos
+                  <TableHead className="px-6 py-4 font-bold text-slate-400 w-[70px]">
+                    ID
+                  </TableHead>
+                  <TableHead className="px-6 py-4 font-bold text-slate-400">
+                    Actividad
+                  </TableHead>
+                  <TableHead className="px-6 py-4 font-bold text-slate-400">
+                    Descripción
                   </TableHead>
                   <TableHead className="px-6 py-4 font-bold text-slate-400 text-right">
-                    Acciones
+                    Acción
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -219,17 +236,11 @@ export function ActivityCategoryTabs({
                     <TableCell className="px-6 py-4">
                       <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs truncate">
                         {act.description || (
-                          <span className="italic text-slate-300 dark:text-slate-600">—</span>
+                          <span className="italic text-slate-300 dark:text-slate-600">
+                            —
+                          </span>
                         )}
                       </p>
-                    </TableCell>
-                    <TableCell className="px-6 py-4 text-center">
-                      <Badge
-                        variant="secondary"
-                        className="bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold px-3"
-                      >
-                        {act._count.destinations}
-                      </Badge>
                     </TableCell>
                     <TableCell className="px-6 py-4 text-right">
                       <ActivityActions
@@ -237,9 +248,9 @@ export function ActivityCategoryTabs({
                           id: act.id,
                           name: act.name,
                           description: act.description,
-                          categoryId: act.categoryId,
                         }}
-                        categories={allCategories}
+                        categoryId={selectedCategory.id}
+                        mode="category"
                       />
                     </TableCell>
                   </TableRow>

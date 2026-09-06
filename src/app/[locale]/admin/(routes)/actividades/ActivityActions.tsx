@@ -2,8 +2,11 @@
 
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
-import { Trash2, Pencil, Loader2 } from "lucide-react";
-import { deleteActivity } from "../../actions/actividades/deleteActivities";
+import { Trash2, Pencil, Loader2, Unlink } from "lucide-react";
+import {
+  deleteActivity,
+  removeActivityFromCategory,
+} from "../../actions/actividades/deleteActivities";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -26,46 +29,98 @@ import {
 } from "@/components/ui/alert-dialog";
 import { ActivityForm } from "./ActivityForm";
 
-interface Category {
-  id: number;
-  name: string;
-}
-
 interface ActivityActionsProps {
   activity: {
     id: number;
     name: string;
     description?: string | null;
-    categoryId: number;
   };
-  categories: Category[];
+  /** ID de la categoría en la que se muestra esta actividad (para desvincular) */
+  categoryId?: number;
+  mode?: "catalog" | "category";
 }
 
-export function ActivityActions({ activity, categories }: ActivityActionsProps) {
+export function ActivityActions({
+  activity,
+  categoryId,
+  mode = "category",
+}: ActivityActionsProps) {
   const [isPending, startTransition] = useTransition();
   const [isEditOpen, setIsEditOpen] = useState(false);
 
-  const handleDelete = () => {
+  /** Desvincula la actividad de esta categoría (no la borra del catálogo) */
+  const handleRemoveFromCategory = () => {
     startTransition(async () => {
       try {
-        await deleteActivity(activity.id);
-        toast.success("Actividad eliminada correctamente");
+        await removeActivityFromCategory(activity.id, categoryId);
+        toast.success(`"${activity.name}" desvinculada de la categoría`);
       } catch (error: unknown) {
-        const msg = error instanceof Error ? error.message : "Error al eliminar";
+        const msg = error instanceof Error ? error.message : "Error al desvincular";
         toast.error(msg);
       }
     });
   };
 
+  if (mode === "category") {
+    return (
+      <div className="flex items-center justify-end gap-2">
+        {categoryId ? (
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                disabled={isPending}
+                className="h-9 w-9 rounded-full text-slate-400 hover:text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-950/30 transition-all"
+                title="Desvincular de esta categoría"
+              >
+                {isPending ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Unlink className="h-4 w-4" />
+                )}
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent className="rounded-3xl border-none shadow-2xl bg-white dark:bg-slate-900">
+              <AlertDialogHeader>
+                <AlertDialogTitle className="text-2xl font-black text-slate-900 dark:text-white">
+                  ¿Desvincular actividad?
+                </AlertDialogTitle>
+                <AlertDialogDescription className="font-medium text-slate-500 dark:text-slate-400">
+                  <span className="font-bold text-slate-700 dark:text-slate-300">
+                    &quot;{activity.name}&quot;
+                  </span>{" "}
+                  se quitará de esta categoría, pero seguirá disponible en el catálogo
+                  global para asignarla a otras categorías.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter className="mt-4 gap-2">
+                <AlertDialogCancel className="rounded-xl font-bold border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+                  Cancelar
+                </AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={handleRemoveFromCategory}
+                  className="bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold"
+                >
+                  Desvincular
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <div className="flex items-center justify-end gap-2">
-      {/* Editar */}
       <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
         <DialogTrigger asChild>
           <Button
             variant="ghost"
             size="icon"
             className="h-9 w-9 rounded-full text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-all"
+            title="Editar actividad"
           >
             <Pencil className="h-4 w-4" />
           </Button>
@@ -76,23 +131,20 @@ export function ActivityActions({ activity, categories }: ActivityActionsProps) 
               Editar actividad
             </DialogTitle>
             <DialogDescription className="font-medium text-slate-500 dark:text-slate-400">
-              Modifica los datos de la actividad.
+              Modifica los datos globales de esta actividad.
             </DialogDescription>
           </DialogHeader>
           <ActivityForm
-            categories={categories}
             initialData={{
               id: activity.id,
               name: activity.name,
               description: activity.description,
-              categoryId: activity.categoryId,
             }}
             onSuccess={() => setIsEditOpen(false)}
           />
         </DialogContent>
       </Dialog>
 
-      {/* Eliminar */}
       <AlertDialog>
         <AlertDialogTrigger asChild>
           <Button
@@ -100,6 +152,7 @@ export function ActivityActions({ activity, categories }: ActivityActionsProps) 
             size="icon"
             disabled={isPending}
             className="h-9 w-9 rounded-full text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-all"
+            title="Eliminar del catálogo global"
           >
             {isPending ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -111,14 +164,15 @@ export function ActivityActions({ activity, categories }: ActivityActionsProps) 
         <AlertDialogContent className="rounded-3xl border-none shadow-2xl bg-white dark:bg-slate-900">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-2xl font-black text-slate-900 dark:text-white">
-              ¿Eliminar actividad?
+              ¿Eliminar del catálogo?
             </AlertDialogTitle>
             <AlertDialogDescription className="font-medium text-slate-500 dark:text-slate-400">
               Esto eliminará permanentemente{" "}
               <span className="font-bold text-slate-700 dark:text-slate-300">
                 &quot;{activity.name}&quot;
-              </span>
-              . Esta acción no se puede deshacer.
+              </span>{" "}
+              del catálogo global y la quitará de <strong>todas</strong> las
+              categorías donde esté asignada. Esta acción no se puede deshacer.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="mt-4 gap-2">
@@ -126,10 +180,21 @@ export function ActivityActions({ activity, categories }: ActivityActionsProps) 
               Cancelar
             </AlertDialogCancel>
             <AlertDialogAction
-              onClick={handleDelete}
+              onClick={() =>
+                startTransition(async () => {
+                  try {
+                    await deleteActivity(activity.id);
+                    toast.success("Actividad eliminada del catálogo");
+                  } catch (error: unknown) {
+                    const msg =
+                      error instanceof Error ? error.message : "Error al eliminar";
+                    toast.error(msg);
+                  }
+                })
+              }
               className="bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold"
             >
-              Eliminar
+              Eliminar permanentemente
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

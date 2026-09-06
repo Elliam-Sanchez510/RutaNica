@@ -89,23 +89,29 @@ model Destination {
 }
 
 model Category {
-  id           Int           @id @default(autoincrement())
-  name         String        @unique
-  description  String?       @db.Text
-  adminOnly    Boolean       @default(false)
-  destinations Destination[]
-  activities   Activity[]
+  id                 Int                @id @default(autoincrement())
+  name               String             @unique
+  description        String?            @db.Text
+  adminOnly          Boolean            @default(false)
+  destinations       Destination[]
+  categoryActivities CategoryActivity[]
 }
 
 model Activity {
-  id           Int                   @id @default(autoincrement())
-  name         String
-  description  String?               @db.Text
-  categoryId   Int
-  category     Category              @relation(fields: [categoryId], references: [id], onDelete: Cascade)
-  destinations DestinationActivity[]
+  id                 Int                   @id @default(autoincrement())
+  name               String                @unique
+  description        String?               @db.Text
+  categoryActivities CategoryActivity[]
+  destinations       DestinationActivity[]
+}
 
-  @@unique([name, categoryId])
+model CategoryActivity {
+  categoryId Int
+  activityId Int
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  activity   Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@id([categoryId, activityId])
 }
 
 model DestinationActivity {
