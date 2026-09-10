@@ -50,6 +50,7 @@ export function ActivityActions({
 
   /** Desvincula la actividad de esta categoría (no la borra del catálogo) */
   const handleRemoveFromCategory = () => {
+    if (categoryId === undefined) return;
     startTransition(async () => {
       try {
         await removeActivityFromCategory(activity.id, categoryId);

@@ -22,6 +22,7 @@ export async function getAllUsers() {
             email: user.email,
             image: user.image,
             role: user.role.roleName,
+            roleId: user.roleId,
         }));
     } catch (error) {
         console.error("Error al obtener usuarios:", error);

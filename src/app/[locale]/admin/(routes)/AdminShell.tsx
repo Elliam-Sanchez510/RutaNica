@@ -15,7 +15,6 @@ import {
   Menu,
   Tag,
   Zap,
-  ChevronRight,
   Pin,
   PinOff,
 } from "lucide-react";
@@ -130,20 +129,6 @@ export function AdminShell({
           </div>
 
           <div className="p-2.5 border-t border-slate-100 dark:border-slate-800/50 mt-auto space-y-0.5">
-            <Link
-              href="/"
-              className="group flex items-center gap-2.5 py-2.5 px-2.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-all duration-200 text-sm font-semibold rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/40"
-            >
-              <ChevronRight className="h-4 w-4 rotate-180 shrink-0 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-colors" />
-              <span
-                className={cn(
-                  "whitespace-nowrap transition-all duration-300 ease-in-out",
-                  isOpen ? "opacity-100 w-auto" : "opacity-0 w-0 overflow-hidden"
-                )}
-              >
-                {t("nav.backToSite")}
-              </span>
-            </Link>
 
             <button
               onClick={togglePin}

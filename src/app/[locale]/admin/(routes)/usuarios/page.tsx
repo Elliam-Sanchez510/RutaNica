@@ -1,4 +1,5 @@
 import { getAllUsers } from "../../actions/usuarios/getAllUser";
+import { getAllRoles } from "../../actions/usuarios/getAllRoles";
 import {
   Table,
   TableBody,
@@ -13,7 +14,6 @@ import { Badge } from "@/components/ui/badge";
 import { 
   Users as UsersIcon, 
   Search, 
-  MoreVertical, 
   UserPlus,
   Mail,
   Shield,
@@ -22,10 +22,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getTranslations } from "next-intl/server";
+import { UserActions } from "./UserActions";
 
 export default async function AdminUsuariosPage() {
   const t = await getTranslations("Admin.users");
-  const users = await getAllUsers();
+  const [users, roles] = await Promise.all([getAllUsers(), getAllRoles()]);
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -149,9 +150,15 @@ export default async function AdminUsuariosPage() {
                       </Badge>
                     </TableCell>
                     <TableCell className="px-6 py-4 text-right">
-                      <Button variant="ghost" size="icon" className="rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
-                        <MoreVertical className="h-5 w-5 text-slate-400" />
-                      </Button>
+                      <UserActions
+                        user={{
+                          id: user.id,
+                          name: user.name,
+                          email: user.email,
+                          roleId: user.roleId,
+                        }}
+                        roles={roles}
+                      />
                     </TableCell>
                   </TableRow>
                 ))}
