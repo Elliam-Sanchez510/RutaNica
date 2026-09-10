@@ -15,7 +15,7 @@ import {
     DialogClose,
 } from "@/components/ui/dialog";
 import { getMyReservations } from "@/actions/mis-reservaciones/getMyReservations";
-import { EditReservationModal } from "../(sites)/explorar/EditReservationModal";
+
 
 
 export default function ReservacionesPage() {
@@ -120,10 +120,6 @@ export default function ReservacionesPage() {
                                 {res.status}
                             </Badge>
 
-                            <EditReservationModal
-                                reservation={res}
-                                onUpdated={(updated) => setReservations(reservations.map(r => r.id === updated.id ? updated : r))}
-                            />
 
 
                             {/* Botón Eliminar */}
